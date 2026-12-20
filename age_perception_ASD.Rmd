@@ -1,0 +1,939 @@
+---
+title: "Age Perception in ASD"
+author: ""
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    theme: cosmo
+    highlight: tango
+---
+
+<!--
+Public version of the analysis file (age_perception_ASD_FINAL_2026-11-25.Rmd).
+The analyses are unchanged. The cleaning steps are in 00_cleaning.R, which
+builds the two files this analysis starts from out of the de-identified raw
+files in raw_data/:
+  data/dat_all.csv                  = the object dat_all (trial level)
+  data/Participants_data_clean.csv  = the object Participants_data_clean
+Participant IDs were replaced with codes (S01-S77; lab numbers 1001-1086).
+Note: GROUP (trial level) marks the task version a participant completed;
+group (participant table) is the participant's diagnostic group.
+-->
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+
+library(tidyverse)
+library(stringr)
+library(gt)
+library(ggpubr)
+library(dplyr)
+library(ggplot2)
+library(lmerTest)
+library(performance)
+library(emmeans)
+library(parameters)
+library(merDeriv)
+library(marginaleffects)
+library(sjPlot)
+library(scales)
+library(broom)
+library(knitr)
+library(kableExtra)
+#library(flextable)
+library(nlme)
+library(rstatix)
+library(WRS2)
+library(ggeffects)
+library(car)
+library(afex)
+library(psych)
+library(pwr)
+library(ggsignif)
+```
+
+---
+
+# Data Loading
+
+```{r load-data}
+# Anonymized, cleaned data (see README)
+dat_all                 <- read.csv("data/dat_all.csv")
+Participants_data_clean <- read.csv("data/Participants_data_clean.csv")
+```
+
+---
+
+# Helper Functions
+
+```{r helper-functions}
+# Calculate MAE-U (Mean Absolute Error – Unpredicted):
+# the absolute deviation of each response from its image's group mean.
+# Also z-scores RT and removes outliers (|z| > 2.5).
+clean_and_calc_ajnd <- function(data) {
+  data |>
+    group_by(Image.Name, GROUP) |>
+    mutate(mean_age = mean(Response, na.rm = TRUE)) |>
+    ungroup() |>
+    mutate(AJND = abs(mean_age - Response)) |>
+    group_by(Participant.Private.ID) |>
+    mutate(
+      zrt           = as.numeric(scale(Reaction.Time)),
+      Reaction.Time = ifelse(abs(zrt) > 2.5, NA, Reaction.Time)
+    ) |>
+    ungroup()
+}
+
+# Assign image-level age groups (Young / Middle / Old) and decade bins.
+add_age_groups <- function(data) {
+  data |>
+    clean_and_calc_ajnd() |>
+    mutate(
+      Image.Age.Group = cut(real.age,
+        breaks = c(17, 39, 59, Inf),
+        labels = c("y", "m", "o")
+      ),
+      Image.decade = cut(real.age,
+        breaks = c(18, 30, 40, 50, 60, 70, 80, 90),
+        labels = c("age_18_29", "age_30_39", "age_40_49",
+                   "age_50_59", "age_60_69", "age_70_79", "age_80_89"),
+        right = FALSE
+      )
+    )
+}
+
+# Summarise bias, MAE, RT, and MAE-U per participant × condition.
+calc_measures_sum <- function(data, group_cols) {
+  data |>
+    group_by(across(all_of(c("Participant.Private.ID", "file_name", "subid", group_cols)))) |>
+    summarise(
+      across(
+        c(bias, abs.error, Reaction.Time, AJND),
+        \(x) mean(x, na.rm = TRUE),
+        .names = "mean_{.col}"
+      ),
+      .groups = "drop"
+    )
+}
+```
+
+---
+
+# Data Preparation
+
+```{r data-prep}
+# Add age-group and decade labels
+dat <- add_age_groups(dat_all)
+
+# ── Item-level summaries ───────────────────────────────────────────────────────
+itemdat <- dat |>
+  group_by(Image.Name, GROUP) |>
+  summarise(
+    mean_age  = mean(Response,   na.rm = TRUE),
+    mean_abs  = mean(abs.error,  na.rm = TRUE),
+    mean_bias = mean(bias,       na.rm = TRUE),
+    mean_AJND = mean(AJND,       na.rm = TRUE),
+    .groups   = "drop"
+  ) |>
+  mutate(
+    true_age = as.numeric(str_extract(Image.Name, "\\d+")),
+    gender   = ifelse(str_detect(Image.Name, "^f"), "Female", "Male")
+  )
+```
+
+---
+
+# Descriptive Statistics
+
+```{r descriptive-table}
+Participants_data_clean %>%
+group_by(group) |>
+  summarise(
+    N          = n(),
+    Age_mean   = mean(age, na.rm = TRUE),
+    Age_range  = paste0(min(age, na.rm = TRUE), "–", max(age, na.rm = TRUE)),
+    N_AQ       = sum(!is.na(AQ.Score)),
+    AQ_mean    = mean(AQ.Score, na.rm = TRUE),
+    AQ_SD = sd(AQ.Score, na.rm = T),
+    N_CFMT     = sum(!is.na(CFMT_total)),
+    CFMT_mean  = mean(CFMT_total, na.rm = TRUE),
+    CFMT_SD    = sd(CFMT_total, na.rm = TRUE),
+    CFMT_z     = mean(zscore_bowles, na.rm = TRUE)
+  ) |>
+  gt() |>
+  cols_label(
+    group      = "Group",
+    N          = "N",
+    Age_mean   = "Mean Age",
+    Age_range  = "Age Range",
+    N_AQ       = "N (AQ)",
+    AQ_mean    = "Mean AQ",
+    N_CFMT     = "N (CFMT)",
+    CFMT_mean  = "Mean CFMT",
+    CFMT_SD    = "SD CFMT",
+    CFMT_z     = "Mean z (Bowles)"
+  ) |>
+  tab_header(title = "Sample Descriptives by Group")
+```
+
+```{r descriptive-gender}
+# Gender distribution per group
+Participants_data_clean |>
+  group_by(group, gender) |>
+  summarise(n = n(), .groups = "drop") |>
+  pivot_wider(names_from = gender, values_from = n, names_prefix = "N_")
+
+# Chi-square test for gender × group independence
+chisq.test(table(Participants_data_clean$group, Participants_data_clean$gender))
+```
+
+```{r descriptive-group-diffs}
+# Age difference between groups
+t.test(age ~ group, data = Participants_data_clean, na.action = na.omit)
+Participants_data_clean |>
+  group_by(group) |>
+  summarise(SD_age = sd(age, na.rm = TRUE))
+
+# AQ difference between groups
+t.test(AQ.Score ~ group, data = Participants_data_clean, na.action = na.omit)
+
+# CFMT difference between groups
+t.test(CFMT_total    ~ group, data = Participants_data_clean, na.action = na.omit)
+t.test(zscore_bowles ~ group, data = Participants_data_clean, na.action = na.omit)
+```
+
+```{r descriptive-plots}
+# AQ distribution
+ggplot(Participants_data_clean, aes(x = AQ.Score, fill = group)) +
+  geom_histogram(binwidth = 1, position = "dodge", alpha = 0.7) +
+  labs(title = "AQ Score Distribution by Group", x = "AQ Score", y = "Count", fill = "Group") +
+  theme_minimal()
+
+# CFMT distribution (raw)
+ggplot(Participants_data_clean, aes(x = CFMT_total, fill = group)) +
+  geom_histogram(binwidth = 5, position = "dodge", alpha = 0.7) +
+  labs(title = "CFMT Score Distribution by Group", x = "CFMT Score", y = "Count", fill = "Group") +
+  theme_minimal()
+
+# AQ × CFMT correlation
+ggplot(
+  Participants_data_clean |> filter(!is.na(AQ.Score) & !is.na(CFMT_total)),
+  aes(x = AQ.Score, y = CFMT_total, color = group)
+) +
+  geom_point(alpha = 0.6, size = 3) +
+  geom_smooth(method = "lm", se = TRUE) +
+  stat_cor(method = "pearson",
+           aes(label = paste(after_stat(r.label), after_stat(p.label), sep = "~`,`~")),
+           label.x.npc = "left", label.y.npc = "bottom",
+           p.precision = 3, r.accuracy = 0.01) +
+  labs(title = "AQ × CFMT Correlation", x = "AQ Score", y = "CFMT Score", color = "Group") +
+  theme_minimal()
+```
+
+```{r power-analysis}
+# Post-hoc power for observed sample sizes (effect size d = 0.5)
+pwr.t2n.test(n1 = 35, n2 = 42, d = 0.5, sig.level = 0.05)
+
+# Required N for 80% power (two-sample t-test, d = 0.5)
+pwr.t.test(d = 0.5, sig.level = 0.05, power = 0.80, type = "two.sample")
+
+library(pwr)
+pwr.t2n.test(n1 = 34, n2 = 43, sig.level = 0.05, power = 0.80)
+```
+
+
+
+---
+
+# Bias
+
+Bias = perceived age − actual age. Positive values = overestimation; negative = underestimation.
+
+## Item-level model
+
+```{r bias-item-model}
+# ── Item-level plots ───────────────────────────────────────────────────────────
+bias_plot_item <- ggplot(itemdat, aes(x = true_age, y = mean_bias, color = GROUP)) +
+  geom_point(size = 3, alpha = 0.6) +
+  geom_smooth(method = "loess", se = FALSE) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "gray50", linewidth = 0.7) +
+  scale_color_manual(values = c("ASD" = "#E41A1C", "TD" = "#377EB8")) +
+  labs(title = "Bias by Chronological Age of Stimulus",
+       x = "Chronological Age", y = "Bias", color = "Group") +
+  theme_classic() +
+  theme(plot.title = element_text(face = "bold", size = 14),
+        axis.title = element_text(face = "bold"))
+
+ggsave("Bias_Plot_Item.png", bias_plot_item, width = 8, height = 5, dpi = 300)
+bias_plot_item
+```
+
+```{r bias-item-mlm}
+# Linear and quadratic mixed models with Image as random effect (item analysis)
+Model.linear.bias    <- lmer(mean_bias ~ true_age * GROUP + (1 | Image.Name),
+                              REML = FALSE, data = itemdat)
+Model.quadratic.bias <- lmer(mean_bias ~ poly(true_age, 2) * GROUP + (1 | Image.Name),
+                              REML = FALSE, data = itemdat)
+
+# Compare model fit
+anova(Model.linear.bias, Model.quadratic.bias)
+compare_performance(Model.linear.bias, Model.quadratic.bias) |>
+  kable(caption = "Linear vs. Quadratic Bias Model (Item Level)") |>
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"), full_width = FALSE)
+
+# Report preferred model
+tab_model(Model.linear.bias)
+
+# Marginal predictions
+marginaleffects::plot_predictions(Model.linear.bias,
+                                   condition = c("true_age", "GROUP"),
+                                   re.form = NA) +
+  ggtitle("Marginal Predictions: Bias (Linear, Item Level)") +
+  scale_x_continuous(breaks = breaks_width(5)) +
+  theme_minimal()
+```
+
+## Participant-level model (by decade)
+
+```{r bias-decade-prep}
+# Summarise data by image decade per participant
+measures_sum_decade <- add_age_groups(dat_all) |>
+  calc_measures_sum(group_cols = "Image.decade") |>
+  pivot_wider(names_from = Image.decade, values_from = starts_with("mean_"), names_sep = "_")
+
+demographic_info <- Participants_data_clean |>
+  select(Participant.Private.ID, group, age, gender, subid, CFMT_total, AQ.Score)
+
+Participants_data_decade <- measures_sum_decade |>
+  inner_join(demographic_info, by = "Participant.Private.ID")
+
+dat_long <- Participants_data_decade |>
+  pivot_longer(cols = contains("age_"),
+               names_to = c(".value", "Decade"),
+               names_pattern = "(mean_.*)_(age_.*)") |>
+  filter(!is.na(mean_bias)) |>
+  filter(!is.na(group)) |>
+  mutate(
+    group                  = as.factor(group),
+    Participant.Private.ID = as.factor(Participant.Private.ID),
+    Decade                 = as.factor(Decade),
+    age_centered           = age - mean(age, na.rm = TRUE)
+  )
+```
+
+```{r bias-boxplot}
+boxplot_bias <- ggplot(dat_long, aes(x = Decade, y = mean_bias, fill = group)) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "black", alpha = 0.5) +
+  geom_boxplot(outlier.shape = NA, alpha = 0.6, position = position_dodge(0.8)) +
+  geom_point(aes(color = group), alpha = 0.3, size = 1,
+             position = position_jitterdodge(jitter.width = 0.1, dodge.width = 0.8)) +
+  coord_cartesian(ylim = c(-25, 25)) +
+  scale_fill_manual(values  = c("ASD" = "#E41A1C", "TD" = "#377EB8")) +
+  scale_color_manual(values = c("ASD" = "#E41A1C", "TD" = "#377EB8")) +
+  scale_x_discrete(labels = c("age_18_29" = "20s", "age_30_39" = "30s",
+                              "age_40_49" = "40s", "age_50_59" = "50s",
+                              "age_60_69" = "60s", "age_70_79" = "70s",
+                              "age_80_89" = "80s")) +
+  # Significant decades marked manually based on post-hoc results
+  # CHECK: the 20s star (first line) must match the post-hocs reported in the paper
+  geom_signif(y_position = 22, xmin = 5.8, xmax = 6.2, annotation = "*", tip_length = 0.02) +
+  geom_signif(y_position = 22, xmin = 6.8, xmax = 7.2, annotation = "*", tip_length = 0.02) +
+  labs(title = "Bias: ASD vs. TD across Decades",
+       x = "Decade of Image", y = "Mean Bias", fill = "Group") +
+  theme_classic() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1),
+        legend.position = "top",
+        plot.title = element_text(face = "bold", size = 14),
+        axis.title = element_text(face = "bold"))
+
+ggsave("boxplot_bias.png", boxplot_bias, width = 8, height = 5, dpi = 300)
+boxplot_bias
+```
+
+```{r bias-anova}
+# Mixed ANOVA: group (between) × decade (within), age covariate
+model_anova_bias <- aov_ez(
+  id         = "Participant.Private.ID",
+  dv         = "mean_bias",
+  data       = dat_long,
+  between    = "group",
+  within     = "Decade",
+  covariate  = "age_centered",
+  factorize  = FALSE,
+  type       = 3
+)
+
+anova(model_anova_bias, correction = "GG")
+
+# Post-hoc comparisons per decade
+posthoc_bias <- emmeans(model_anova_bias, pairwise ~ group | Decade, adjust = "bonferroni")
+summary(posthoc_bias$contrasts)
+summary(posthoc_bias$contrasts, by = NULL, adjust = "bonferroni")
+# Levene's test for homogeneity of variance
+levene_test(mean_bias ~ group, data = dat_long)
+
+
+group_lookup <- Participants_data_clean |>
+  select(Participant.Private.ID, group_correct = group) |>
+  distinct()
+
+dat_model <- dat |>
+  left_join(group_lookup, by = "Participant.Private.ID") |>
+  mutate(GROUP = coalesce(GROUP, group_correct)) |>
+  filter(!is.na(bias), !is.na(GROUP), !is.na(real.age)) |>
+  left_join(
+    Participants_data_decade |> select(Participant.Private.ID, age) |> distinct(),
+    by = "Participant.Private.ID"
+  ) |>
+  mutate(age_participant_centered = age - mean(age, na.rm = TRUE))
+```
+
+## HLM (trial-level, participant random effect)
+
+```{r bias-hlm}
+# Attach correct group labels to trial-level data
+
+
+# Linear and quadratic HLMs (participant random intercept; group-specific variance)
+model_bias_lin <- lme(
+  bias ~ GROUP * real.age + age_participant_centered,
+  random    = ~ 1 | Participant.Private.ID,
+  weights   = varIdent(form = ~ 1 | GROUP),
+  data      = dat_model,
+  method    = "ML",
+  na.action = na.omit
+)
+
+model_bias_quad <- lme(
+  bias ~ GROUP * poly(real.age, 2, raw = TRUE) + age_participant_centered,
+  random    = ~ 1 | Participant.Private.ID,
+  weights   = varIdent(form = ~ 1 | GROUP),
+  data      = dat_model,
+  method    = "ML",
+  na.action = na.omit
+)
+
+anova(model_bias_lin, model_bias_quad)
+tab_model(model_bias_quad)
+
+# Create prediction grid (participant age held at mean = 0 since it's centered)
+pred_grid <- expand.grid(
+  real.age                 = seq(18, 89, by = 1),
+  GROUP                    = unique(dat_model$GROUP),
+  age_participant_centered = 0
+)
+
+# Get fixed-effects predictions (level = 0)
+pred_grid$bias <- predict(model_bias_quad, newdata = pred_grid, level = 0)
+
+# Plot
+bias_pred_subject <- ggplot(pred_grid, aes(x = real.age, y = bias, color = GROUP)) +
+  geom_line(linewidth = 1) +
+  labs(
+    title = "Quadratic HLM Predictions – Bias",
+    x     = "Image Age",
+    y     = "Predicted Bias",
+    color = "Group"
+  ) +
+  theme_minimal()
+
+bias_pred_subject
+
+bias_pred_subject <- plot(ggpredict(model_bias_quad, terms = c("real.age [all]", "GROUP"))) +
+  labs(title = "Quadratic HLM Predictions – Bias")
+
+ggsave("bias_pred_subject.png", bias_pred_subject, width = 8, height = 5, dpi = 300)
+bias_pred_subject
+
+sig <- sigma(model_bias_quad)   # replace with your bias model's name
+ratios <- coef(model_bias_quad$modelStruct$varStruct, unconstrained = FALSE, allCoef = TRUE)
+(sig * ratios)^2
+
+```
+
+---
+
+# MAE-U (Mean Absolute Error – Unbias)
+
+MAE-U measures individual variability in age estimates, independent of systematic bias.
+
+## Item-level model
+
+```{r maeu-item-model}
+MAE_U_item <- ggplot(itemdat, aes(x = true_age, y = mean_AJND, color = GROUP)) +
+  geom_point(size = 3, alpha = 0.6) +
+  geom_smooth(method = "loess", se = FALSE) +
+  scale_color_manual(values = c("ASD" = "#E41A1C", "TD" = "#377EB8")) +
+  labs(title = "Absolute Error by Chronological Age of Stimulus",
+       x = "Chronological Age", y = "Absolute error", color = "Group") +
+  theme_classic() +
+  theme(plot.title = element_text(face = "bold", size = 14),
+        axis.title = element_text(face = "bold"))
+
+ggsave("MAE_U_item.png", MAE_U_item, width = 8, height = 5, dpi = 300)
+MAE_U_item
+```
+
+```{r maeu-item-mlm}
+Model.linear.AJND    <- lmer(AJND ~ real.age * group_correct + (1 | Image.Name),
+                              REML = FALSE, data = dat_model)
+Model.quadratic.AJND <- lmer(AJND ~ poly(real.age, 2) * group_correct + (1 | Image.Name),
+                              REML = FALSE, data = dat_model)
+
+anova(Model.linear.AJND, Model.quadratic.AJND)
+compare_performance(Model.linear.AJND, Model.quadratic.AJND) |>
+  kable(caption = "Linear vs. Quadratic MAE-U Model (Item Level)") |>
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"), full_width = FALSE)
+
+tab_model(Model.quadratic.AJND)
+
+marginaleffects::plot_predictions(Model.quadratic.AJND,
+                                   condition = c("real.age", "group_correct"),
+                                   re.form = NA) +
+  ggtitle("Marginal Predictions: MAE-U (Quadratic, Item Level)") +
+  scale_x_continuous(breaks = breaks_width(5)) +
+  theme_minimal()
+```
+
+## Participant-level model (by decade)
+
+```{r maeu-boxplot}
+Boxplot_maeu <- ggplot(dat_long, aes(x = Decade, y = mean_AJND, fill = group)) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "black", alpha = 0.5) +
+  geom_boxplot(outlier.shape = NA, alpha = 0.6, position = position_dodge(0.8)) +
+  geom_point(aes(color = group), alpha = 0.3, size = 1,
+             position = position_jitterdodge(jitter.width = 0.1, dodge.width = 0.8)) +
+  coord_cartesian(ylim = c(0, 20)) +
+  scale_fill_manual(values  = c("ASD" = "#E41A1C", "TD" = "#377EB8")) +
+  scale_color_manual(values = c("ASD" = "#E41A1C", "TD" = "#377EB8")) +
+  scale_x_discrete(labels = c("age_18_29" = "20s", "age_30_39" = "30s",
+                              "age_40_49" = "40s", "age_50_59" = "50s",
+                              "age_60_69" = "60s", "age_70_79" = "70s",
+                              "age_80_89" = "80s")) +
+  stat_compare_means(aes(group = group), label = "p.signif",
+                     method = "t.test", label.y = 17) +
+  labs(title = "Absolute Error: ASD vs. TD across Decades",
+       x = "Decade of Image", y = "Absolute Error", fill = "Group") +
+  theme_classic() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1),
+        legend.position = "top",
+        plot.title = element_text(face = "bold", size = 14),
+        axis.title = element_text(face = "bold"))
+
+ggsave("Boxplot_maeu.png", Boxplot_maeu, width = 8, height = 5, dpi = 300)
+Boxplot_maeu
+```
+
+```{r maeu-anova}
+model_anova_mae <- aov_ez(
+  id         = "Participant.Private.ID",
+  dv         = "mean_AJND",
+  data       = dat_long,
+  between    = "group",
+  within     = "Decade",
+  covariate  = "age_centered",
+  factorize  = FALSE,
+  type       = 3
+)
+
+anova(model_anova_mae, correction = "GG")
+
+posthoc_mae <- emmeans(model_anova_mae, pairwise ~ group | Decade, adjust = "bonferroni")
+summary(posthoc_mae$contrasts)
+
+levene_test(mean_AJND ~ group, data = dat_long)
+```
+
+## HLM (trial-level)
+
+```{r maeu-hlm}
+model_AJND_lin <- lme(
+  AJND ~ GROUP * real.age + age_participant_centered,
+  random    = ~ 1 | Participant.Private.ID,
+  weights   = varIdent(form = ~ 1 | GROUP),
+  data      = dat_model,
+  method    = "ML",
+  na.action = na.omit
+)
+
+model_AJND_quad <- lme(
+  AJND ~ GROUP * poly(real.age, 2) + age_participant_centered,
+  random    = ~ 1 | Participant.Private.ID,
+  weights   = varIdent(form = ~ 1 | GROUP),
+  data      = dat_model,
+  method    = "ML",
+  na.action = na.omit
+)
+
+anova(model_AJND_lin, model_AJND_quad)
+tab_model(model_AJND_quad)
+
+AJND_pred_subject <- plot(ggpredict(model_AJND_quad, terms = c("real.age [all]", "GROUP"))) +
+  labs(title = "Quadratic HLM Predictions – MAE-U")
+
+ggsave("AJND_pred_subject.png", AJND_pred_subject, width = 8, height = 5, dpi = 300)
+AJND_pred_subject
+
+sig <- sigma(model_AJND_quad)
+ratios <- coef(model_AJND_quad$modelStruct$varStruct, unconstrained = FALSE, allCoef = TRUE)
+(sig * ratios)^2
+```
+
+---
+
+# CFMT × MAE-U Correlation
+
+```{r cfmt-maeu-correlation}
+# Compute overall MAE-U per participant (collapsed across age groups)
+measures_sum_general <- dat |>
+  calc_measures_sum(group_cols = character(0))
+
+Participants_data_general <- left_join(
+  measures_sum_general,
+  Participants_data_clean |> select(Participant.Private.ID, group, age, gender, subid, CFMT_total, AQ.Score),
+  by = "Participant.Private.ID"
+) |>
+  filter(!subid.x %in% c("1007", "847", "1075", "1001"), !is.na(group))
+
+CFMT_AJND_PLOT <- ggplot(Participants_data_general,
+                          aes(x = CFMT_total, y = mean_AJND, color = group)) +
+  geom_point(alpha = 0.5, size = 2.5) +
+  geom_smooth(method = "lm", se = TRUE, linewidth = 1.2) +
+  coord_cartesian(ylim = c(2, 16)) +
+  stat_cor(method = "pearson",
+           aes(label = paste(after_stat(r.label), after_stat(p.label), sep = "~`,`~")),
+           label.x = 32, label.y = c(15.5, 14.5),
+           p.precision = 3, r.accuracy = 0.01,
+           show.legend = FALSE) +
+  scale_color_manual(values = c("ASD" = "#E41A1C", "TD" = "#377EB8")) +
+  labs(title = "Correlation between CFMT and MAE-U",
+       x = "CFMT Score", y = "Mean MAE-U", color = "Group") +
+  theme_classic() +
+  theme(legend.position = "top",
+        plot.title = element_text(face = "bold", size = 14),
+        axis.title = element_text(face = "bold"))
+
+ggsave("CFMT_AJND_PLOT.png", CFMT_AJND_PLOT, width = 8, height = 5, dpi = 300)
+CFMT_AJND_PLOT
+
+# Test whether CFMT–MAE-U correlations differ significantly between groups
+# (Fisher z-test for two independent correlations).
+# r and n are computed from the data (one score per participant), so this
+# always matches the correlations in the figure.
+cfmt_r <- Participants_data_general |>
+  filter(!is.na(CFMT_total), !is.na(mean_AJND)) |>
+  group_by(group) |>
+  summarise(r = cor(CFMT_total, mean_AJND), n = n(), .groups = "drop")
+cfmt_r
+
+paired.r(xy = cfmt_r$r[cfmt_r$group == "ASD"], xz = cfmt_r$r[cfmt_r$group == "TD"],
+         n  = cfmt_r$n[cfmt_r$group == "ASD"], n2 = cfmt_r$n[cfmt_r$group == "TD"])
+
+
+# Bootstrapped CIs for CFMT × MAE-U correlations by group
+library(boot)
+
+# Bootstrap function
+boot_cor <- function(data, indices) {
+  d <- data[indices, ]
+  cor(d$CFMT_total, d$mean_AJND, use = "complete.obs")
+}
+
+# Split by group
+asd_data <- Participants_data_general |> filter(group == "ASD")
+td_data  <- Participants_data_general |> filter(group == "TD")
+
+set.seed(42)
+
+# Run bootstrap (2000 resamples is standard)
+boot_asd <- boot(data = asd_data, statistic = boot_cor, R = 2000)
+boot_td  <- boot(data = td_data,  statistic = boot_cor, R = 2000)
+
+# Extract 95% CIs (BCa method is most robust)
+ci_asd <- boot.ci(boot_asd, type = "bca")
+ci_td  <- boot.ci(boot_td,  type = "bca")
+
+# Print results
+cat("ASD group:\n")
+cat("  r =", round(boot_asd$t0, 3), "\n")
+cat("  95% BCa CI:", round(ci_asd$bca[4], 3), "–", round(ci_asd$bca[5], 3), "\n\n")
+
+cat("TD group:\n")
+cat("  r =", round(boot_td$t0, 3), "\n")
+cat("  95% BCa CI:", round(ci_td$bca[4], 3), "–", round(ci_td$bca[5], 3), "\n")
+```
+
+
+---
+
+# Relationship between precision and bias (CAB slope × MAE-U)
+
+```{r cab-slope-correlation}
+# Individual CAB slope = slope of each participant's bias regressed on face age.
+# More negative slope = stronger CAB.
+individualSlop <- dat |>
+  group_by(Participant.Private.ID, GROUP) |>
+  summarise(Slope = coef(lm(bias ~ real.age, data = cur_data()))["real.age"],
+            JND   = mean(AJND, na.rm = TRUE),
+            .groups = "drop")
+
+# Correlation within each group
+individualSlop |>
+  group_by(GROUP) |>
+  summarise(r = cor(Slope, JND, use = "complete.obs"),
+            p = cor.test(Slope, JND)$p.value,
+            n = n())
+
+# Pooled correlation (inflated by between-group mean differences)
+cor.test(individualSlop$Slope, individualSlop$JND)
+
+# Pooled correlation after removing group means (within-group relationship)
+slope_centered <- individualSlop |>
+  group_by(GROUP) |>
+  mutate(Slope_c = Slope - mean(Slope, na.rm = TRUE),
+         JND_c   = JND   - mean(JND,   na.rm = TRUE)) |>
+  ungroup()
+cor.test(slope_centered$Slope_c, slope_centered$JND_c)
+
+correlation_plot <- ggplot(individualSlop, aes(x = Slope, y = JND, color = GROUP)) +
+  geom_point(alpha = 0.7, size = 3) +
+  geom_smooth(method = "lm", se = TRUE, linewidth = 1.2) +
+  stat_cor(method = "pearson",
+           aes(label = paste(after_stat(r.label), after_stat(p.label), sep = "~`,`~")),
+           label.x.npc = "left", label.y = 13.3, color = "black") +
+  facet_wrap(~GROUP, scales = "free") +
+  scale_y_continuous(expand = expansion(mult = c(0.05, 0.15))) +
+  labs(title = "Correlation between Individual Slopes and MAE-U",
+       x = "Individual Regression Slope", y = "MAE-U") +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+correlation_plot
+```
+
+---
+
+---
+
+# MAE (Mean Absolute Error (biased))
+
+
+## Item-level model
+
+```{r mae-item-model}
+MAE_item <- ggplot(itemdat, aes(x = true_age, y = mean_abs, color = GROUP)) +
+  geom_point(size = 3, alpha = 0.6) +
+  geom_smooth(method = "loess", se = FALSE) +
+  scale_color_manual(values = c("ASD" = "#E41A1C", "TD" = "#377EB8")) +
+  labs(title = "MAE by Chronological Age of Stimulus",
+       x = "Chronological Age", y = "MAE", color = "Group") +
+  theme_classic() +
+  theme(plot.title = element_text(face = "bold", size = 14),
+        axis.title = element_text(face = "bold"))
+
+ggsave("MAE_item.png", MAE_item, width = 8, height = 5, dpi = 300)
+MAE_item
+```
+
+```{r mae-item-mlm}
+Model.linear.MAE    <- lmer(abs.error ~ real.age * GROUP + (1 | Image.Name),
+                              REML = FALSE, data = dat)
+Model.quadratic.MAE <- lmer(abs.error ~ poly(real.age, 2) * GROUP + (1 | Image.Name),
+                              REML = FALSE, data = dat)
+
+anova(Model.linear.MAE, Model.quadratic.MAE)
+compare_performance(Model.linear.MAE, Model.quadratic.MAE) |>
+  kable(caption = "Linear vs. Quadratic MAE Model (Item Level)") |>
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"), full_width = FALSE)
+
+tab_model(Model.quadratic.MAE)
+
+  marginaleffects::plot_predictions(Model.quadratic.MAE,
+                                   condition = c("real.age", "GROUP"),
+                                   re.form = NA) +
+  ggtitle("Marginal Predictions: MAE-U (Quadratic, Item Level)") +
+  scale_x_continuous(breaks = breaks_width(5)) +
+  theme_minimal()
+```
+
+## Participant-level model (by decade)
+
+```{r mae-boxplot}
+Boxplot_mae <- ggplot(dat_long, aes(x = Decade, y = mean_abs.error, fill = group)) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "black", alpha = 0.5) +
+  geom_boxplot(outlier.shape = NA, alpha = 0.6, position = position_dodge(0.8)) +
+  geom_point(aes(color = group), alpha = 0.3, size = 1,
+             position = position_jitterdodge(jitter.width = 0.1, dodge.width = 0.8)) +
+  coord_cartesian(ylim = c(0, 20)) +
+  scale_fill_manual(values  = c("ASD" = "#E41A1C", "TD" = "#377EB8")) +
+  scale_color_manual(values = c("ASD" = "#E41A1C", "TD" = "#377EB8")) +
+  scale_x_discrete(labels = c("age_18_29" = "20s", "age_30_39" = "30s",
+                              "age_40_49" = "40s", "age_50_59" = "50s",
+                              "age_60_69" = "60s", "age_70_79" = "70s",
+                              "age_80_89" = "80s")) +
+  stat_compare_means(aes(group = group), label = "p.signif",
+                     method = "t.test", label.y = 17) +
+  labs(title = "MAE: ASD vs. TD across Decades",
+       x = "Decade of Image", y = "Mean MAE", fill = "Group") +
+  theme_classic() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1),
+        legend.position = "top",
+        plot.title = element_text(face = "bold", size = 14),
+        axis.title = element_text(face = "bold"))
+
+ggsave("Boxplot_mae.png", Boxplot_mae, width = 8, height = 5, dpi = 300)
+Boxplot_mae
+```
+
+```{r mae-anova}
+model_anova_mae <- aov_ez(
+  id         = "Participant.Private.ID",
+  dv         = "mean_abs.error",
+  data       = dat_long,
+  between    = "group",
+  within     = "Decade",
+  covariate  = "age_centered",
+  factorize  = FALSE,
+  type       = 3
+)
+
+anova(model_anova_mae, correction = "GG")
+
+posthoc_mae <- emmeans(model_anova_mae, pairwise ~ group | Decade, adjust = "bonferroni")
+summary(posthoc_mae$contrasts)
+
+levene_test(mean_AJND ~ group, data = dat_long)
+```
+
+## HLM (trial-level)
+
+```{r mae-hlm}
+model_mae_lin <- lme(
+  abs.error ~ GROUP * real.age + age_participant_centered,
+  random    = ~ 1 | Participant.Private.ID,
+  weights   = varIdent(form = ~ 1 | GROUP),
+  data      = dat_model,
+  method    = "ML",
+  na.action = na.omit
+)
+
+model_mae_quad <- lme(
+  abs.error ~ GROUP * poly(real.age, 2) + age_participant_centered,
+  random    = ~ 1 | Participant.Private.ID,
+  weights   = varIdent(form = ~ 1 | GROUP),
+  data      = dat_model,
+  method    = "ML",
+  na.action = na.omit
+)
+
+anova(model_mae_lin, model_mae_quad)
+tab_model(model_mae_quad)
+
+AJND_pred_subject <- plot(ggpredict(model_AJND_quad, terms = c("real.age [all]", "GROUP"))) +
+  labs(title = "Quadratic HLM Predictions – MAE-U")
+
+ggsave("AJND_pred_subject.png", AJND_pred_subject, width = 8, height = 5, dpi = 300)
+AJND_pred_subject
+
+
+
+```
+
+```{r}
+library(pwr)
+
+# --- Step 1: Ganel et al. (2026) Study 2 benchmarks -> paired d_z
+F_to_dz <- function(F, n_items) sqrt(F / n_items)
+
+dz_maeu <- F_to_dz(53.1, 240)   # observer main effect, MAE-U  -> 0.470
+dz_bias <- F_to_dz(16.3, 240)   # observer main effect, bias   -> 0.261
+
+# --- Step 2: sensitivity for the present item set
+n_items <- 144
+
+pwr.t.test(n = n_items, sig.level = .05, power = .80,
+           type = "paired", alternative = "two.sided")$d      # 0.235
+
+# --- Step 3: achieved power for each benchmark
+pwr.t.test(n = n_items, d = dz_maeu, sig.level = .05, type = "paired")$power  # >.999
+pwr.t.test(n = n_items, d = dz_bias, sig.level = .05, type = "paired")$power  # .874
+```
+
+```{r decade-correlations}
+# Mean correlation of participants' bias across face decades
+library(tidyr)
+wide <- pivot_wider(dat_long, id_cols = Participant.Private.ID,
+                    names_from = Decade, values_from = mean_bias)
+m <- cor(wide[,-1], use = "pairwise.complete.obs")
+mean(m[upper.tri(m)])
+
+```
+
+
+---
+
+# Figures for the paper (merged panels)
+
+```{r merged-figures}
+library(patchwork)
+
+grp_cols <- c(ASD = "#E41A1C", TD = "#377EB8")
+grp_labs <- c(ASD = "Autistic", TD = "Non-autistic")
+
+# Removes titles, sets axis labels, relabels groups
+fix <- function(p, x, y) {
+  p +
+    scale_color_manual(values = grp_cols, labels = grp_labs, name = "Group") +
+    scale_fill_manual(values = grp_cols, labels = grp_labs, name = "Group") +
+    labs(title = NULL, x = x, y = y) +
+    theme(axis.title = element_text(face = "bold"))
+}
+
+# One legend, centred above panel A
+legend_top <- theme(legend.position = "top", legend.justification = "center")
+no_legend  <- theme(legend.position = "none")
+
+# MAE-U boxplot: drop the zero line (first layer), since MAE-U can't be negative
+maeu_box <- Boxplot_maeu
+maeu_box$layers <- maeu_box$layers[-1]
+
+# CAB slope plot: shared y-axis, group names in the facet strips
+cab_plot <- correlation_plot +
+  facet_wrap(~GROUP, scales = "free_x", labeller = as_labeller(grp_labs)) +
+  theme_classic()
+
+# Figure 2: precision (MAE-U)
+fig2 <- (fix(MAE_U_item, "Chronological age of face (years)", "MAE-U (years)") + legend_top) /
+        (fix(maeu_box,   "Decade of face age",                "MAE-U (years)") + no_legend) +
+  plot_annotation(tag_levels = "A")
+
+# Figure 3: correlations (CFMT × MAE-U, CAB slope × MAE-U)
+fig3 <- (fix(CFMT_AJND_PLOT, "CFMT score",           "Mean MAE-U (years)") + legend_top +
+           guides(color = guide_legend(override.aes = list(fill = NA)))) /
+        (fix(cab_plot,       "Individual CAB slope", "Overall MAE-U (years)") + no_legend) +
+  plot_annotation(tag_levels = "A")
+
+# Figure 4: bias
+fig4 <- (fix(bias_plot_item, "Chronological age of face (years)", "Bias (years)") + legend_top) /
+        (fix(boxplot_bias,   "Decade of face age",                "Mean bias (years)") + no_legend) +
+  plot_annotation(tag_levels = "A")
+
+ggsave("Figure2_MAEU.png",         fig2, width = 8, height = 10, dpi = 300)
+ggsave("Figure3_correlations.png", fig3, width = 8, height = 10, dpi = 300)
+ggsave("Figure4_bias.png",         fig4, width = 8, height = 10, dpi = 300)
+
+fig2
+fig3
+fig4
+```
+
+```{r}
+
+geom_signif(y_position = 22, xmin = 0.8, xmax = 1.2, annotation = "*", tip_length = 0.02)
+```
+
+```{r session-info}
+sessionInfo()
+```

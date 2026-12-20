@@ -1,0 +1,920 @@
+Event Index,Experiment Version,Participant Private ID,Task Name,Task Version,Manipulation: Randomise questionnaire elements?,Question Key,Response
+1,2,S77,AQ,1,No,BEGIN QUESTIONNAIRE,
+2,2,S77,AQ,1,No,response-1-1,מסכימ/ה בהחלט
+3,2,S77,AQ,1,No,response-1-1-quantised,4
+4,2,S77,AQ,1,No,response-1-2,מסכימ/ה במקצת
+5,2,S77,AQ,1,No,response-1-2-quantised,3
+6,2,S77,AQ,1,No,response-1-3,מסכימ/ה בהחלט
+7,2,S77,AQ,1,No,response-1-3-quantised,4
+8,2,S77,AQ,1,No,response-1-4,מסכימ/ה במקצת
+9,2,S77,AQ,1,No,response-1-4-quantised,3
+10,2,S77,AQ,1,No,response-1-5,מסכימ/ה במקצת
+11,2,S77,AQ,1,No,response-1-5-quantised,3
+12,2,S77,AQ,1,No,response-1-6,מסכימ/ה בהחלט
+13,2,S77,AQ,1,No,response-1-6-quantised,4
+14,2,S77,AQ,1,No,response-1-7,מסכימ/ה במקצת
+15,2,S77,AQ,1,No,response-1-7-quantised,3
+16,2,S77,AQ,1,No,response-1-8,מסכימ/ה במקצת
+17,2,S77,AQ,1,No,response-1-8-quantised,3
+18,2,S77,AQ,1,No,response-1-9,לא מסכימ/ה בכלל
+19,2,S77,AQ,1,No,response-1-9-quantised,1
+20,2,S77,AQ,1,No,response-1-10,מסכימ/ה במקצת
+21,2,S77,AQ,1,No,response-1-10-quantised,3
+22,2,S77,AQ,1,No,response-1-11,מסכימ/ה בהחלט
+23,2,S77,AQ,1,No,response-1-11-quantised,4
+24,2,S77,AQ,1,No,response-1-12,מסכימ/ה במקצת
+25,2,S77,AQ,1,No,response-1-12-quantised,3
+26,2,S77,AQ,1,No,response-1-13,מסכימ/ה במקצת
+27,2,S77,AQ,1,No,response-1-13-quantised,3
+28,2,S77,AQ,1,No,response-1-14,מסכימ/ה במקצת
+29,2,S77,AQ,1,No,response-1-14-quantised,3
+30,2,S77,AQ,1,No,response-1-15,מסכימ/ה בהחלט
+31,2,S77,AQ,1,No,response-1-15-quantised,4
+32,2,S77,AQ,1,No,response-1-16,לא מסכימ/ה במקצת
+33,2,S77,AQ,1,No,response-1-16-quantised,2
+34,2,S77,AQ,1,No,response-17-1,מסכימ/ה במקצת
+35,2,S77,AQ,1,No,response-17-1-quantised,3
+36,2,S77,AQ,1,No,response-17-2,לא מסכימ/ה במקצת
+37,2,S77,AQ,1,No,response-17-2-quantised,2
+38,2,S77,AQ,1,No,response-17-3,לא מסכימ/ה במקצת
+39,2,S77,AQ,1,No,response-17-3-quantised,2
+40,2,S77,AQ,1,No,response-17-4,לא מסכימ/ה במקצת
+41,2,S77,AQ,1,No,response-17-4-quantised,2
+42,2,S77,AQ,1,No,response-17-5,לא מסכימ/ה במקצת
+43,2,S77,AQ,1,No,response-17-5-quantised,2
+44,2,S77,AQ,1,No,response-17-6,לא מסכימ/ה בכלל
+45,2,S77,AQ,1,No,response-17-6-quantised,1
+46,2,S77,AQ,1,No,response-17-7,מסכימ/ה במקצת
+47,2,S77,AQ,1,No,response-17-7-quantised,3
+48,2,S77,AQ,1,No,response-17-8,מסכימ/ה במקצת
+49,2,S77,AQ,1,No,response-17-8-quantised,3
+50,2,S77,AQ,1,No,response-17-9,מסכימ/ה במקצת
+51,2,S77,AQ,1,No,response-17-9-quantised,3
+52,2,S77,AQ,1,No,response-17-10,לא מסכימ/ה בכלל
+53,2,S77,AQ,1,No,response-17-10-quantised,1
+54,2,S77,AQ,1,No,response-17-11,מסכימ/ה בהחלט
+55,2,S77,AQ,1,No,response-17-11-quantised,4
+56,2,S77,AQ,1,No,response-17-12,מסכימ/ה במקצת
+57,2,S77,AQ,1,No,response-17-12-quantised,3
+58,2,S77,AQ,1,No,response-17-13,לא מסכימ/ה במקצת
+59,2,S77,AQ,1,No,response-17-13-quantised,2
+60,2,S77,AQ,1,No,response-17-14,לא מסכימ/ה בכלל
+61,2,S77,AQ,1,No,response-17-14-quantised,1
+62,2,S77,AQ,1,No,response-17-15,מסכימ/ה בהחלט
+63,2,S77,AQ,1,No,response-17-15-quantised,4
+64,2,S77,AQ,1,No,response-17-16,מסכימ/ה במקצת
+65,2,S77,AQ,1,No,response-17-16-quantised,3
+66,2,S77,AQ,1,No,response-17-17,מסכימ/ה במקצת
+67,2,S77,AQ,1,No,response-17-17-quantised,3
+68,2,S77,AQ,1,No,response-17-18,מסכימ/ה במקצת
+69,2,S77,AQ,1,No,response-17-18-quantised,3
+70,2,S77,AQ,1,No,response-17-19,מסכימ/ה במקצת
+71,2,S77,AQ,1,No,response-17-19-quantised,3
+72,2,S77,AQ,1,No,response-36-1,מסכימ/ה במקצת
+73,2,S77,AQ,1,No,response-36-1-quantised,3
+74,2,S77,AQ,1,No,response-36-2,מסכימ/ה במקצת
+75,2,S77,AQ,1,No,response-36-2-quantised,3
+76,2,S77,AQ,1,No,response-36-3,מסכימ/ה במקצת
+77,2,S77,AQ,1,No,response-36-3-quantised,3
+78,2,S77,AQ,1,No,response-36-4,לא מסכימ/ה במקצת
+79,2,S77,AQ,1,No,response-36-4-quantised,2
+80,2,S77,AQ,1,No,response-36-5,לא מסכימ/ה במקצת
+81,2,S77,AQ,1,No,response-36-5-quantised,2
+82,2,S77,AQ,1,No,response-36-6,מסכימ/ה במקצת
+83,2,S77,AQ,1,No,response-36-6-quantised,3
+84,2,S77,AQ,1,No,response-36-7,מסכימ/ה בהחלט
+85,2,S77,AQ,1,No,response-36-7-quantised,4
+86,2,S77,AQ,1,No,response-36-8,מסכימ/ה במקצת
+87,2,S77,AQ,1,No,response-36-8-quantised,3
+88,2,S77,AQ,1,No,response-36-9,מסכימ/ה בהחלט
+89,2,S77,AQ,1,No,response-36-9-quantised,4
+90,2,S77,AQ,1,No,response-36-10,לא מסכימ/ה במקצת
+91,2,S77,AQ,1,No,response-36-10-quantised,2
+92,2,S77,AQ,1,No,response-36-11,לא מסכימ/ה במקצת
+93,2,S77,AQ,1,No,response-36-11-quantised,2
+94,2,S77,AQ,1,No,response-36-12,מסכימ/ה בהחלט
+95,2,S77,AQ,1,No,response-36-12-quantised,4
+96,2,S77,AQ,1,No,response-36-13,מסכימ/ה במקצת
+97,2,S77,AQ,1,No,response-36-13-quantised,3
+98,2,S77,AQ,1,No,response-36-14,לא מסכימ/ה בכלל
+99,2,S77,AQ,1,No,response-36-14-quantised,1
+100,2,S77,AQ,1,No,response-36-15,מסכימ/ה במקצת
+101,2,S77,AQ,1,No,response-36-15-quantised,3
+102,2,S77,AQ,1,No,END QUESTIONNAIRE,503760
+1,2,S76,AQ,1,No,BEGIN QUESTIONNAIRE,
+2,2,S76,AQ,1,No,response-1-1,לא מסכימ/ה במקצת
+3,2,S76,AQ,1,No,response-1-1-quantised,2
+4,2,S76,AQ,1,No,response-1-2,מסכימ/ה במקצת
+5,2,S76,AQ,1,No,response-1-2-quantised,3
+6,2,S76,AQ,1,No,response-1-3,מסכימ/ה במקצת
+7,2,S76,AQ,1,No,response-1-3-quantised,3
+8,2,S76,AQ,1,No,response-1-4,מסכימ/ה במקצת
+9,2,S76,AQ,1,No,response-1-4-quantised,3
+10,2,S76,AQ,1,No,response-1-5,מסכימ/ה במקצת
+11,2,S76,AQ,1,No,response-1-5-quantised,3
+12,2,S76,AQ,1,No,response-1-6,מסכימ/ה במקצת
+13,2,S76,AQ,1,No,response-1-6-quantised,3
+14,2,S76,AQ,1,No,response-1-7,מסכימ/ה במקצת
+15,2,S76,AQ,1,No,response-1-7-quantised,3
+16,2,S76,AQ,1,No,response-1-8,מסכימ/ה במקצת
+17,2,S76,AQ,1,No,response-1-8-quantised,3
+18,2,S76,AQ,1,No,response-1-9,לא מסכימ/ה במקצת
+19,2,S76,AQ,1,No,response-1-9-quantised,2
+20,2,S76,AQ,1,No,response-1-10,מסכימ/ה במקצת
+21,2,S76,AQ,1,No,response-1-10-quantised,3
+22,2,S76,AQ,1,No,response-1-11,מסכימ/ה במקצת
+23,2,S76,AQ,1,No,response-1-11-quantised,3
+24,2,S76,AQ,1,No,response-1-12,מסכימ/ה במקצת
+25,2,S76,AQ,1,No,response-1-12-quantised,3
+26,2,S76,AQ,1,No,response-1-13,לא מסכימ/ה במקצת
+27,2,S76,AQ,1,No,response-1-13-quantised,2
+28,2,S76,AQ,1,No,response-1-14,מסכימ/ה במקצת
+29,2,S76,AQ,1,No,response-1-14-quantised,3
+30,2,S76,AQ,1,No,response-1-15,מסכימ/ה במקצת
+31,2,S76,AQ,1,No,response-1-15-quantised,3
+32,2,S76,AQ,1,No,response-1-16,מסכימ/ה בהחלט
+33,2,S76,AQ,1,No,response-1-16-quantised,4
+34,2,S76,AQ,1,No,response-17-1,מסכימ/ה במקצת
+35,2,S76,AQ,1,No,response-17-1-quantised,3
+36,2,S76,AQ,1,No,response-17-2,לא מסכימ/ה במקצת
+37,2,S76,AQ,1,No,response-17-2-quantised,2
+38,2,S76,AQ,1,No,response-17-3,לא מסכימ/ה במקצת
+39,2,S76,AQ,1,No,response-17-3-quantised,2
+40,2,S76,AQ,1,No,response-17-4,מסכימ/ה במקצת
+41,2,S76,AQ,1,No,response-17-4-quantised,3
+42,2,S76,AQ,1,No,response-17-5,מסכימ/ה במקצת
+43,2,S76,AQ,1,No,response-17-5-quantised,3
+44,2,S76,AQ,1,No,response-17-6,מסכימ/ה במקצת
+45,2,S76,AQ,1,No,response-17-6-quantised,3
+46,2,S76,AQ,1,No,response-17-7,לא מסכימ/ה במקצת
+47,2,S76,AQ,1,No,response-17-7-quantised,2
+48,2,S76,AQ,1,No,response-17-8,מסכימ/ה במקצת
+49,2,S76,AQ,1,No,response-17-8-quantised,3
+50,2,S76,AQ,1,No,response-17-9,מסכימ/ה במקצת
+51,2,S76,AQ,1,No,response-17-9-quantised,3
+52,2,S76,AQ,1,No,response-17-10,לא מסכימ/ה במקצת
+53,2,S76,AQ,1,No,response-17-10-quantised,2
+54,2,S76,AQ,1,No,response-17-11,מסכימ/ה במקצת
+55,2,S76,AQ,1,No,response-17-11-quantised,3
+56,2,S76,AQ,1,No,response-17-12,מסכימ/ה בהחלט
+57,2,S76,AQ,1,No,response-17-12-quantised,4
+58,2,S76,AQ,1,No,response-17-13,מסכימ/ה במקצת
+59,2,S76,AQ,1,No,response-17-13-quantised,3
+60,2,S76,AQ,1,No,response-17-14,לא מסכימ/ה במקצת
+61,2,S76,AQ,1,No,response-17-14-quantised,2
+62,2,S76,AQ,1,No,response-17-15,מסכימ/ה בהחלט
+63,2,S76,AQ,1,No,response-17-15-quantised,4
+64,2,S76,AQ,1,No,response-17-16,לא מסכימ/ה במקצת
+65,2,S76,AQ,1,No,response-17-16-quantised,2
+66,2,S76,AQ,1,No,response-17-17,מסכימ/ה במקצת
+67,2,S76,AQ,1,No,response-17-17-quantised,3
+68,2,S76,AQ,1,No,response-17-18,מסכימ/ה במקצת
+69,2,S76,AQ,1,No,response-17-18-quantised,3
+70,2,S76,AQ,1,No,response-17-19,מסכימ/ה בהחלט
+71,2,S76,AQ,1,No,response-17-19-quantised,4
+72,2,S76,AQ,1,No,response-36-1,מסכימ/ה במקצת
+73,2,S76,AQ,1,No,response-36-1-quantised,3
+74,2,S76,AQ,1,No,response-36-2,לא מסכימ/ה במקצת
+75,2,S76,AQ,1,No,response-36-2-quantised,2
+76,2,S76,AQ,1,No,response-36-3,לא מסכימ/ה במקצת
+77,2,S76,AQ,1,No,response-36-3-quantised,2
+78,2,S76,AQ,1,No,response-36-4,לא מסכימ/ה במקצת
+79,2,S76,AQ,1,No,response-36-4-quantised,2
+80,2,S76,AQ,1,No,response-36-5,לא מסכימ/ה בכלל
+81,2,S76,AQ,1,No,response-36-5-quantised,1
+82,2,S76,AQ,1,No,response-36-6,מסכימ/ה במקצת
+83,2,S76,AQ,1,No,response-36-6-quantised,3
+84,2,S76,AQ,1,No,response-36-7,מסכימ/ה בהחלט
+85,2,S76,AQ,1,No,response-36-7-quantised,4
+86,2,S76,AQ,1,No,response-36-8,מסכימ/ה במקצת
+87,2,S76,AQ,1,No,response-36-8-quantised,3
+88,2,S76,AQ,1,No,response-36-9,מסכימ/ה במקצת
+89,2,S76,AQ,1,No,response-36-9-quantised,3
+90,2,S76,AQ,1,No,response-36-10,מסכימ/ה במקצת
+91,2,S76,AQ,1,No,response-36-10-quantised,3
+92,2,S76,AQ,1,No,response-36-11,מסכימ/ה במקצת
+93,2,S76,AQ,1,No,response-36-11-quantised,3
+94,2,S76,AQ,1,No,response-36-12,מסכימ/ה במקצת
+95,2,S76,AQ,1,No,response-36-12-quantised,3
+96,2,S76,AQ,1,No,response-36-13,לא מסכימ/ה במקצת
+97,2,S76,AQ,1,No,response-36-13-quantised,2
+98,2,S76,AQ,1,No,response-36-14,לא מסכימ/ה במקצת
+99,2,S76,AQ,1,No,response-36-14-quantised,2
+100,2,S76,AQ,1,No,response-36-15,מסכימ/ה במקצת
+101,2,S76,AQ,1,No,response-36-15-quantised,3
+102,2,S76,AQ,1,No,END QUESTIONNAIRE,189488
+1,2,S75,AQ,1,No,BEGIN QUESTIONNAIRE,
+2,2,S75,AQ,1,No,response-1-1,מסכימ/ה במקצת
+3,2,S75,AQ,1,No,response-1-1-quantised,3
+4,2,S75,AQ,1,No,response-1-2,מסכימ/ה בהחלט
+5,2,S75,AQ,1,No,response-1-2-quantised,4
+6,2,S75,AQ,1,No,response-1-3,מסכימ/ה בהחלט
+7,2,S75,AQ,1,No,response-1-3-quantised,4
+8,2,S75,AQ,1,No,response-1-4,לא מסכימ/ה במקצת
+9,2,S75,AQ,1,No,response-1-4-quantised,2
+10,2,S75,AQ,1,No,response-1-5,לא מסכימ/ה בכלל
+11,2,S75,AQ,1,No,response-1-5-quantised,1
+12,2,S75,AQ,1,No,response-1-6,לא מסכימ/ה במקצת
+13,2,S75,AQ,1,No,response-1-6-quantised,2
+14,2,S75,AQ,1,No,response-1-7,לא מסכימ/ה בכלל
+15,2,S75,AQ,1,No,response-1-7-quantised,1
+16,2,S75,AQ,1,No,response-1-8,מסכימ/ה בהחלט
+17,2,S75,AQ,1,No,response-1-8-quantised,4
+18,2,S75,AQ,1,No,response-1-9,לא מסכימ/ה בכלל
+19,2,S75,AQ,1,No,response-1-9-quantised,1
+20,2,S75,AQ,1,No,response-1-10,מסכימ/ה במקצת
+21,2,S75,AQ,1,No,response-1-10-quantised,3
+22,2,S75,AQ,1,No,response-1-11,מסכימ/ה בהחלט
+23,2,S75,AQ,1,No,response-1-11-quantised,4
+24,2,S75,AQ,1,No,response-1-12,מסכימ/ה במקצת
+25,2,S75,AQ,1,No,response-1-12-quantised,3
+26,2,S75,AQ,1,No,response-1-13,לא מסכימ/ה במקצת
+27,2,S75,AQ,1,No,response-1-13-quantised,2
+28,2,S75,AQ,1,No,response-1-14,לא מסכימ/ה במקצת
+29,2,S75,AQ,1,No,response-1-14-quantised,2
+30,2,S75,AQ,1,No,response-1-15,מסכימ/ה בהחלט
+31,2,S75,AQ,1,No,response-1-15-quantised,4
+32,2,S75,AQ,1,No,response-1-16,לא מסכימ/ה במקצת
+33,2,S75,AQ,1,No,response-1-16-quantised,2
+34,2,S75,AQ,1,No,response-17-1,מסכימ/ה בהחלט
+35,2,S75,AQ,1,No,response-17-1-quantised,4
+36,2,S75,AQ,1,No,response-17-2,לא מסכימ/ה במקצת
+37,2,S75,AQ,1,No,response-17-2-quantised,2
+38,2,S75,AQ,1,No,response-17-3,לא מסכימ/ה בכלל
+39,2,S75,AQ,1,No,response-17-3-quantised,1
+40,2,S75,AQ,1,No,response-17-4,לא מסכימ/ה במקצת
+41,2,S75,AQ,1,No,response-17-4-quantised,2
+42,2,S75,AQ,1,No,response-17-5,לא מסכימ/ה בכלל
+43,2,S75,AQ,1,No,response-17-5-quantised,1
+44,2,S75,AQ,1,No,response-17-6,לא מסכימ/ה בכלל
+45,2,S75,AQ,1,No,response-17-6-quantised,1
+46,2,S75,AQ,1,No,response-17-7,מסכימ/ה במקצת
+47,2,S75,AQ,1,No,response-17-7-quantised,3
+48,2,S75,AQ,1,No,response-17-8,מסכימ/ה בהחלט
+49,2,S75,AQ,1,No,response-17-8-quantised,4
+50,2,S75,AQ,1,No,response-17-9,לא מסכימ/ה במקצת
+51,2,S75,AQ,1,No,response-17-9-quantised,2
+52,2,S75,AQ,1,No,response-17-10,לא מסכימ/ה במקצת
+53,2,S75,AQ,1,No,response-17-10-quantised,2
+54,2,S75,AQ,1,No,response-17-11,מסכימ/ה במקצת
+55,2,S75,AQ,1,No,response-17-11-quantised,3
+56,2,S75,AQ,1,No,response-17-12,מסכימ/ה במקצת
+57,2,S75,AQ,1,No,response-17-12-quantised,3
+58,2,S75,AQ,1,No,response-17-13,לא מסכימ/ה בכלל
+59,2,S75,AQ,1,No,response-17-13-quantised,1
+60,2,S75,AQ,1,No,response-17-14,מסכימ/ה במקצת
+61,2,S75,AQ,1,No,response-17-14-quantised,3
+62,2,S75,AQ,1,No,response-17-15,לא מסכימ/ה במקצת
+63,2,S75,AQ,1,No,response-17-15-quantised,2
+64,2,S75,AQ,1,No,response-17-16,מסכימ/ה במקצת
+65,2,S75,AQ,1,No,response-17-16-quantised,3
+66,2,S75,AQ,1,No,response-17-17,לא מסכימ/ה בכלל
+67,2,S75,AQ,1,No,response-17-17-quantised,1
+68,2,S75,AQ,1,No,response-17-18,מסכימ/ה במקצת
+69,2,S75,AQ,1,No,response-17-18-quantised,3
+70,2,S75,AQ,1,No,response-17-19,לא מסכימ/ה במקצת
+71,2,S75,AQ,1,No,response-17-19-quantised,2
+72,2,S75,AQ,1,No,response-36-1,מסכימ/ה במקצת
+73,2,S75,AQ,1,No,response-36-1-quantised,3
+74,2,S75,AQ,1,No,response-36-2,מסכימ/ה במקצת
+75,2,S75,AQ,1,No,response-36-2-quantised,3
+76,2,S75,AQ,1,No,response-36-3,מסכימ/ה בהחלט
+77,2,S75,AQ,1,No,response-36-3-quantised,4
+78,2,S75,AQ,1,No,response-36-4,לא מסכימ/ה במקצת
+79,2,S75,AQ,1,No,response-36-4-quantised,2
+80,2,S75,AQ,1,No,response-36-5,מסכימ/ה בהחלט
+81,2,S75,AQ,1,No,response-36-5-quantised,4
+82,2,S75,AQ,1,No,response-36-6,לא מסכימ/ה בכלל
+83,2,S75,AQ,1,No,response-36-6-quantised,1
+84,2,S75,AQ,1,No,response-36-7,לא מסכימ/ה במקצת
+85,2,S75,AQ,1,No,response-36-7-quantised,2
+86,2,S75,AQ,1,No,response-36-8,מסכימ/ה בהחלט
+87,2,S75,AQ,1,No,response-36-8-quantised,4
+88,2,S75,AQ,1,No,response-36-9,מסכימ/ה בהחלט
+89,2,S75,AQ,1,No,response-36-9-quantised,4
+90,2,S75,AQ,1,No,response-36-10,לא מסכימ/ה בכלל
+91,2,S75,AQ,1,No,response-36-10-quantised,1
+92,2,S75,AQ,1,No,response-36-11,לא מסכימ/ה בכלל
+93,2,S75,AQ,1,No,response-36-11-quantised,1
+94,2,S75,AQ,1,No,response-36-12,מסכימ/ה במקצת
+95,2,S75,AQ,1,No,response-36-12-quantised,3
+96,2,S75,AQ,1,No,response-36-13,מסכימ/ה בהחלט
+97,2,S75,AQ,1,No,response-36-13-quantised,4
+98,2,S75,AQ,1,No,response-36-14,לא מסכימ/ה במקצת
+99,2,S75,AQ,1,No,response-36-14-quantised,2
+100,2,S75,AQ,1,No,response-36-15,מסכימ/ה בהחלט
+101,2,S75,AQ,1,No,response-36-15-quantised,4
+102,2,S75,AQ,1,No,END QUESTIONNAIRE,164199
+1,2,S74,AQ,1,No,BEGIN QUESTIONNAIRE,
+2,2,S74,AQ,1,No,response-1-1,מסכימ/ה במקצת
+3,2,S74,AQ,1,No,response-1-1-quantised,3
+4,2,S74,AQ,1,No,response-1-2,לא מסכימ/ה במקצת
+5,2,S74,AQ,1,No,response-1-2-quantised,2
+6,2,S74,AQ,1,No,response-1-3,מסכימ/ה בהחלט
+7,2,S74,AQ,1,No,response-1-3-quantised,4
+8,2,S74,AQ,1,No,response-1-4,מסכימ/ה במקצת
+9,2,S74,AQ,1,No,response-1-4-quantised,3
+10,2,S74,AQ,1,No,response-1-5,מסכימ/ה בהחלט
+11,2,S74,AQ,1,No,response-1-5-quantised,4
+12,2,S74,AQ,1,No,response-1-6,מסכימ/ה בהחלט
+13,2,S74,AQ,1,No,response-1-6-quantised,4
+14,2,S74,AQ,1,No,response-1-7,לא מסכימ/ה בכלל
+15,2,S74,AQ,1,No,response-1-7-quantised,1
+16,2,S74,AQ,1,No,response-1-8,מסכימ/ה בהחלט
+17,2,S74,AQ,1,No,response-1-8-quantised,4
+18,2,S74,AQ,1,No,response-1-9,מסכימ/ה במקצת
+19,2,S74,AQ,1,No,response-1-9-quantised,3
+20,2,S74,AQ,1,No,response-1-10,מסכימ/ה במקצת
+21,2,S74,AQ,1,No,response-1-10-quantised,3
+22,2,S74,AQ,1,No,response-1-11,לא מסכימ/ה במקצת
+23,2,S74,AQ,1,No,response-1-11-quantised,2
+24,2,S74,AQ,1,No,response-1-12,מסכימ/ה בהחלט
+25,2,S74,AQ,1,No,response-1-12-quantised,4
+26,2,S74,AQ,1,No,response-1-13,לא מסכימ/ה בכלל
+27,2,S74,AQ,1,No,response-1-13-quantised,1
+28,2,S74,AQ,1,No,response-1-14,מסכימ/ה בהחלט
+29,2,S74,AQ,1,No,response-1-14-quantised,4
+30,2,S74,AQ,1,No,response-1-15,מסכימ/ה בהחלט
+31,2,S74,AQ,1,No,response-1-15-quantised,4
+32,2,S74,AQ,1,No,response-1-16,לא מסכימ/ה בכלל
+33,2,S74,AQ,1,No,response-1-16-quantised,1
+34,2,S74,AQ,1,No,response-17-1,מסכימ/ה בהחלט
+35,2,S74,AQ,1,No,response-17-1-quantised,4
+36,2,S74,AQ,1,No,response-17-2,לא מסכימ/ה במקצת
+37,2,S74,AQ,1,No,response-17-2-quantised,2
+38,2,S74,AQ,1,No,response-17-3,לא מסכימ/ה בכלל
+39,2,S74,AQ,1,No,response-17-3-quantised,1
+40,2,S74,AQ,1,No,response-17-4,לא מסכימ/ה בכלל
+41,2,S74,AQ,1,No,response-17-4-quantised,1
+42,2,S74,AQ,1,No,response-17-5,לא מסכימ/ה בכלל
+43,2,S74,AQ,1,No,response-17-5-quantised,1
+44,2,S74,AQ,1,No,response-17-6,לא מסכימ/ה בכלל
+45,2,S74,AQ,1,No,response-17-6-quantised,1
+46,2,S74,AQ,1,No,response-17-7,מסכימ/ה במקצת
+47,2,S74,AQ,1,No,response-17-7-quantised,3
+48,2,S74,AQ,1,No,response-17-8,מסכימ/ה במקצת
+49,2,S74,AQ,1,No,response-17-8-quantised,3
+50,2,S74,AQ,1,No,response-17-9,מסכימ/ה במקצת
+51,2,S74,AQ,1,No,response-17-9-quantised,3
+52,2,S74,AQ,1,No,response-17-10,לא מסכימ/ה בכלל
+53,2,S74,AQ,1,No,response-17-10-quantised,1
+54,2,S74,AQ,1,No,response-17-11,מסכימ/ה בהחלט
+55,2,S74,AQ,1,No,response-17-11-quantised,4
+56,2,S74,AQ,1,No,response-17-12,מסכימ/ה בהחלט
+57,2,S74,AQ,1,No,response-17-12-quantised,4
+58,2,S74,AQ,1,No,response-17-13,לא מסכימ/ה במקצת
+59,2,S74,AQ,1,No,response-17-13-quantised,2
+60,2,S74,AQ,1,No,response-17-14,לא מסכימ/ה בכלל
+61,2,S74,AQ,1,No,response-17-14-quantised,1
+62,2,S74,AQ,1,No,response-17-15,מסכימ/ה בהחלט
+63,2,S74,AQ,1,No,response-17-15-quantised,4
+64,2,S74,AQ,1,No,response-17-16,מסכימ/ה בהחלט
+65,2,S74,AQ,1,No,response-17-16-quantised,4
+66,2,S74,AQ,1,No,response-17-17,לא מסכימ/ה במקצת
+67,2,S74,AQ,1,No,response-17-17-quantised,2
+68,2,S74,AQ,1,No,response-17-18,מסכימ/ה בהחלט
+69,2,S74,AQ,1,No,response-17-18-quantised,4
+70,2,S74,AQ,1,No,response-17-19,לא מסכימ/ה בכלל
+71,2,S74,AQ,1,No,response-17-19-quantised,1
+72,2,S74,AQ,1,No,response-36-1,מסכימ/ה בהחלט
+73,2,S74,AQ,1,No,response-36-1-quantised,4
+74,2,S74,AQ,1,No,response-36-2,מסכימ/ה בהחלט
+75,2,S74,AQ,1,No,response-36-2-quantised,4
+76,2,S74,AQ,1,No,response-36-3,מסכימ/ה בהחלט
+77,2,S74,AQ,1,No,response-36-3-quantised,4
+78,2,S74,AQ,1,No,response-36-4,לא מסכימ/ה בכלל
+79,2,S74,AQ,1,No,response-36-4-quantised,1
+80,2,S74,AQ,1,No,response-36-5,מסכימ/ה בהחלט
+81,2,S74,AQ,1,No,response-36-5-quantised,4
+82,2,S74,AQ,1,No,response-36-6,לא מסכימ/ה במקצת
+83,2,S74,AQ,1,No,response-36-6-quantised,2
+84,2,S74,AQ,1,No,response-36-7,לא מסכימ/ה בכלל
+85,2,S74,AQ,1,No,response-36-7-quantised,1
+86,2,S74,AQ,1,No,response-36-8,מסכימ/ה במקצת
+87,2,S74,AQ,1,No,response-36-8-quantised,3
+88,2,S74,AQ,1,No,response-36-9,מסכימ/ה בהחלט
+89,2,S74,AQ,1,No,response-36-9-quantised,4
+90,2,S74,AQ,1,No,response-36-10,לא מסכימ/ה בכלל
+91,2,S74,AQ,1,No,response-36-10-quantised,1
+92,2,S74,AQ,1,No,response-36-11,לא מסכימ/ה בכלל
+93,2,S74,AQ,1,No,response-36-11-quantised,1
+94,2,S74,AQ,1,No,response-36-12,מסכימ/ה בהחלט
+95,2,S74,AQ,1,No,response-36-12-quantised,4
+96,2,S74,AQ,1,No,response-36-13,מסכימ/ה בהחלט
+97,2,S74,AQ,1,No,response-36-13-quantised,4
+98,2,S74,AQ,1,No,response-36-14,לא מסכימ/ה במקצת
+99,2,S74,AQ,1,No,response-36-14-quantised,2
+100,2,S74,AQ,1,No,response-36-15,לא מסכימ/ה בכלל
+101,2,S74,AQ,1,No,response-36-15-quantised,1
+102,2,S74,AQ,1,No,END QUESTIONNAIRE,1520884
+1,2,S73,AQ,1,No,BEGIN QUESTIONNAIRE,
+2,2,S73,AQ,1,No,response-1-1,מסכימ/ה במקצת
+3,2,S73,AQ,1,No,response-1-1-quantised,3
+4,2,S73,AQ,1,No,response-1-2,מסכימ/ה במקצת
+5,2,S73,AQ,1,No,response-1-2-quantised,3
+6,2,S73,AQ,1,No,response-1-3,לא מסכימ/ה במקצת
+7,2,S73,AQ,1,No,response-1-3-quantised,2
+8,2,S73,AQ,1,No,response-1-4,מסכימ/ה במקצת
+9,2,S73,AQ,1,No,response-1-4-quantised,3
+10,2,S73,AQ,1,No,response-1-5,לא מסכימ/ה בכלל
+11,2,S73,AQ,1,No,response-1-5-quantised,1
+12,2,S73,AQ,1,No,response-1-6,לא מסכימ/ה בכלל
+13,2,S73,AQ,1,No,response-1-6-quantised,1
+14,2,S73,AQ,1,No,response-1-7,לא מסכימ/ה במקצת
+15,2,S73,AQ,1,No,response-1-7-quantised,2
+16,2,S73,AQ,1,No,response-1-8,מסכימ/ה במקצת
+17,2,S73,AQ,1,No,response-1-8-quantised,3
+18,2,S73,AQ,1,No,response-1-9,לא מסכימ/ה בכלל
+19,2,S73,AQ,1,No,response-1-9-quantised,1
+20,2,S73,AQ,1,No,response-1-10,מסכימ/ה במקצת
+21,2,S73,AQ,1,No,response-1-10-quantised,3
+22,2,S73,AQ,1,No,response-1-11,מסכימ/ה בהחלט
+23,2,S73,AQ,1,No,response-1-11-quantised,4
+24,2,S73,AQ,1,No,response-1-12,לא מסכימ/ה במקצת
+25,2,S73,AQ,1,No,response-1-12-quantised,2
+26,2,S73,AQ,1,No,response-1-13,לא מסכימ/ה במקצת
+27,2,S73,AQ,1,No,response-1-13-quantised,2
+28,2,S73,AQ,1,No,response-1-14,לא מסכימ/ה במקצת
+29,2,S73,AQ,1,No,response-1-14-quantised,2
+30,2,S73,AQ,1,No,response-1-15,מסכימ/ה בהחלט
+31,2,S73,AQ,1,No,response-1-15-quantised,4
+32,2,S73,AQ,1,No,response-1-16,מסכימ/ה בהחלט
+33,2,S73,AQ,1,No,response-1-16-quantised,4
+34,2,S73,AQ,1,No,response-17-1,מסכימ/ה בהחלט
+35,2,S73,AQ,1,No,response-17-1-quantised,4
+36,2,S73,AQ,1,No,response-17-2,לא מסכימ/ה במקצת
+37,2,S73,AQ,1,No,response-17-2-quantised,2
+38,2,S73,AQ,1,No,response-17-3,לא מסכימ/ה במקצת
+39,2,S73,AQ,1,No,response-17-3-quantised,2
+40,2,S73,AQ,1,No,response-17-4,לא מסכימ/ה במקצת
+41,2,S73,AQ,1,No,response-17-4-quantised,2
+42,2,S73,AQ,1,No,response-17-5,לא מסכימ/ה בכלל
+43,2,S73,AQ,1,No,response-17-5-quantised,1
+44,2,S73,AQ,1,No,response-17-6,לא מסכימ/ה במקצת
+45,2,S73,AQ,1,No,response-17-6-quantised,2
+46,2,S73,AQ,1,No,response-17-7,לא מסכימ/ה במקצת
+47,2,S73,AQ,1,No,response-17-7-quantised,2
+48,2,S73,AQ,1,No,response-17-8,מסכימ/ה במקצת
+49,2,S73,AQ,1,No,response-17-8-quantised,3
+50,2,S73,AQ,1,No,response-17-9,לא מסכימ/ה בכלל
+51,2,S73,AQ,1,No,response-17-9-quantised,1
+52,2,S73,AQ,1,No,response-17-10,לא מסכימ/ה במקצת
+53,2,S73,AQ,1,No,response-17-10-quantised,2
+54,2,S73,AQ,1,No,response-17-11,מסכימ/ה במקצת
+55,2,S73,AQ,1,No,response-17-11-quantised,3
+56,2,S73,AQ,1,No,response-17-12,לא מסכימ/ה במקצת
+57,2,S73,AQ,1,No,response-17-12-quantised,2
+58,2,S73,AQ,1,No,response-17-13,לא מסכימ/ה במקצת
+59,2,S73,AQ,1,No,response-17-13-quantised,2
+60,2,S73,AQ,1,No,response-17-14,לא מסכימ/ה במקצת
+61,2,S73,AQ,1,No,response-17-14-quantised,2
+62,2,S73,AQ,1,No,response-17-15,מסכימ/ה במקצת
+63,2,S73,AQ,1,No,response-17-15-quantised,3
+64,2,S73,AQ,1,No,response-17-16,לא מסכימ/ה במקצת
+65,2,S73,AQ,1,No,response-17-16-quantised,2
+66,2,S73,AQ,1,No,response-17-17,לא מסכימ/ה במקצת
+67,2,S73,AQ,1,No,response-17-17-quantised,2
+68,2,S73,AQ,1,No,response-17-18,לא מסכימ/ה בכלל
+69,2,S73,AQ,1,No,response-17-18-quantised,1
+70,2,S73,AQ,1,No,response-17-19,לא מסכימ/ה במקצת
+71,2,S73,AQ,1,No,response-17-19-quantised,2
+72,2,S73,AQ,1,No,response-36-1,מסכימ/ה במקצת
+73,2,S73,AQ,1,No,response-36-1-quantised,3
+74,2,S73,AQ,1,No,response-36-2,מסכימ/ה במקצת
+75,2,S73,AQ,1,No,response-36-2-quantised,3
+76,2,S73,AQ,1,No,response-36-3,מסכימ/ה במקצת
+77,2,S73,AQ,1,No,response-36-3-quantised,3
+78,2,S73,AQ,1,No,response-36-4,לא מסכימ/ה במקצת
+79,2,S73,AQ,1,No,response-36-4-quantised,2
+80,2,S73,AQ,1,No,response-36-5,מסכימ/ה במקצת
+81,2,S73,AQ,1,No,response-36-5-quantised,3
+82,2,S73,AQ,1,No,response-36-6,לא מסכימ/ה בכלל
+83,2,S73,AQ,1,No,response-36-6-quantised,1
+84,2,S73,AQ,1,No,response-36-7,מסכימ/ה במקצת
+85,2,S73,AQ,1,No,response-36-7-quantised,3
+86,2,S73,AQ,1,No,response-36-8,מסכימ/ה במקצת
+87,2,S73,AQ,1,No,response-36-8-quantised,3
+88,2,S73,AQ,1,No,response-36-9,מסכימ/ה במקצת
+89,2,S73,AQ,1,No,response-36-9-quantised,3
+90,2,S73,AQ,1,No,response-36-10,לא מסכימ/ה במקצת
+91,2,S73,AQ,1,No,response-36-10-quantised,2
+92,2,S73,AQ,1,No,response-36-11,מסכימ/ה במקצת
+93,2,S73,AQ,1,No,response-36-11-quantised,3
+94,2,S73,AQ,1,No,response-36-12,לא מסכימ/ה במקצת
+95,2,S73,AQ,1,No,response-36-12-quantised,2
+96,2,S73,AQ,1,No,response-36-13,לא מסכימ/ה בכלל
+97,2,S73,AQ,1,No,response-36-13-quantised,1
+98,2,S73,AQ,1,No,response-36-14,מסכימ/ה במקצת
+99,2,S73,AQ,1,No,response-36-14-quantised,3
+100,2,S73,AQ,1,No,response-36-15,לא מסכימ/ה במקצת
+101,2,S73,AQ,1,No,response-36-15-quantised,2
+102,2,S73,AQ,1,No,END QUESTIONNAIRE,185582
+1,2,S72,AQ,1,No,BEGIN QUESTIONNAIRE,
+2,2,S72,AQ,1,No,response-1-1,מסכימ/ה במקצת
+3,2,S72,AQ,1,No,response-1-1-quantised,3
+4,2,S72,AQ,1,No,response-1-2,מסכימ/ה בהחלט
+5,2,S72,AQ,1,No,response-1-2-quantised,4
+6,2,S72,AQ,1,No,response-1-3,מסכימ/ה במקצת
+7,2,S72,AQ,1,No,response-1-3-quantised,3
+8,2,S72,AQ,1,No,response-1-4,לא מסכימ/ה במקצת
+9,2,S72,AQ,1,No,response-1-4-quantised,2
+10,2,S72,AQ,1,No,response-1-5,לא מסכימ/ה בכלל
+11,2,S72,AQ,1,No,response-1-5-quantised,1
+12,2,S72,AQ,1,No,response-1-6,מסכימ/ה במקצת
+13,2,S72,AQ,1,No,response-1-6-quantised,3
+14,2,S72,AQ,1,No,response-1-7,מסכימ/ה במקצת
+15,2,S72,AQ,1,No,response-1-7-quantised,3
+16,2,S72,AQ,1,No,response-1-8,מסכימ/ה בהחלט
+17,2,S72,AQ,1,No,response-1-8-quantised,4
+18,2,S72,AQ,1,No,response-1-9,מסכימ/ה במקצת
+19,2,S72,AQ,1,No,response-1-9-quantised,3
+20,2,S72,AQ,1,No,response-1-10,לא מסכימ/ה במקצת
+21,2,S72,AQ,1,No,response-1-10-quantised,2
+22,2,S72,AQ,1,No,response-1-11,מסכימ/ה במקצת
+23,2,S72,AQ,1,No,response-1-11-quantised,3
+24,2,S72,AQ,1,No,response-1-12,מסכימ/ה במקצת
+25,2,S72,AQ,1,No,response-1-12-quantised,3
+26,2,S72,AQ,1,No,response-1-13,לא מסכימ/ה בכלל
+27,2,S72,AQ,1,No,response-1-13-quantised,1
+28,2,S72,AQ,1,No,response-1-14,לא מסכימ/ה בכלל
+29,2,S72,AQ,1,No,response-1-14-quantised,1
+30,2,S72,AQ,1,No,response-1-15,מסכימ/ה בהחלט
+31,2,S72,AQ,1,No,response-1-15-quantised,4
+32,2,S72,AQ,1,No,response-1-16,מסכימ/ה במקצת
+33,2,S72,AQ,1,No,response-1-16-quantised,3
+34,2,S72,AQ,1,No,response-17-1,מסכימ/ה בהחלט
+35,2,S72,AQ,1,No,response-17-1-quantised,4
+36,2,S72,AQ,1,No,response-17-2,לא מסכימ/ה בכלל
+37,2,S72,AQ,1,No,response-17-2-quantised,1
+38,2,S72,AQ,1,No,response-17-3,מסכימ/ה בהחלט
+39,2,S72,AQ,1,No,response-17-3-quantised,4
+40,2,S72,AQ,1,No,response-17-4,לא מסכימ/ה במקצת
+41,2,S72,AQ,1,No,response-17-4-quantised,2
+42,2,S72,AQ,1,No,response-17-5,לא מסכימ/ה בכלל
+43,2,S72,AQ,1,No,response-17-5-quantised,1
+44,2,S72,AQ,1,No,response-17-6,לא מסכימ/ה במקצת
+45,2,S72,AQ,1,No,response-17-6-quantised,2
+46,2,S72,AQ,1,No,response-17-7,לא מסכימ/ה במקצת
+47,2,S72,AQ,1,No,response-17-7-quantised,2
+48,2,S72,AQ,1,No,response-17-8,מסכימ/ה בהחלט
+49,2,S72,AQ,1,No,response-17-8-quantised,4
+50,2,S72,AQ,1,No,response-17-9,לא מסכימ/ה במקצת
+51,2,S72,AQ,1,No,response-17-9-quantised,2
+52,2,S72,AQ,1,No,response-17-10,מסכימ/ה במקצת
+53,2,S72,AQ,1,No,response-17-10-quantised,3
+54,2,S72,AQ,1,No,response-17-11,לא מסכימ/ה במקצת
+55,2,S72,AQ,1,No,response-17-11-quantised,2
+56,2,S72,AQ,1,No,response-17-12,מסכימ/ה במקצת
+57,2,S72,AQ,1,No,response-17-12-quantised,3
+58,2,S72,AQ,1,No,response-17-13,לא מסכימ/ה בכלל
+59,2,S72,AQ,1,No,response-17-13-quantised,1
+60,2,S72,AQ,1,No,response-17-14,מסכימ/ה בהחלט
+61,2,S72,AQ,1,No,response-17-14-quantised,4
+62,2,S72,AQ,1,No,response-17-15,לא מסכימ/ה במקצת
+63,2,S72,AQ,1,No,response-17-15-quantised,2
+64,2,S72,AQ,1,No,response-17-16,לא מסכימ/ה במקצת
+65,2,S72,AQ,1,No,response-17-16-quantised,2
+66,2,S72,AQ,1,No,response-17-17,לא מסכימ/ה במקצת
+67,2,S72,AQ,1,No,response-17-17-quantised,2
+68,2,S72,AQ,1,No,response-17-18,מסכימ/ה במקצת
+69,2,S72,AQ,1,No,response-17-18-quantised,3
+70,2,S72,AQ,1,No,response-17-19,לא מסכימ/ה בכלל
+71,2,S72,AQ,1,No,response-17-19-quantised,1
+72,2,S72,AQ,1,No,response-36-1,מסכימ/ה במקצת
+73,2,S72,AQ,1,No,response-36-1-quantised,3
+74,2,S72,AQ,1,No,response-36-2,מסכימ/ה במקצת
+75,2,S72,AQ,1,No,response-36-2-quantised,3
+76,2,S72,AQ,1,No,response-36-3,מסכימ/ה במקצת
+77,2,S72,AQ,1,No,response-36-3-quantised,3
+78,2,S72,AQ,1,No,response-36-4,לא מסכימ/ה במקצת
+79,2,S72,AQ,1,No,response-36-4-quantised,2
+80,2,S72,AQ,1,No,response-36-5,מסכימ/ה במקצת
+81,2,S72,AQ,1,No,response-36-5-quantised,3
+82,2,S72,AQ,1,No,response-36-6,מסכימ/ה במקצת
+83,2,S72,AQ,1,No,response-36-6-quantised,3
+84,2,S72,AQ,1,No,response-36-7,לא מסכימ/ה במקצת
+85,2,S72,AQ,1,No,response-36-7-quantised,2
+86,2,S72,AQ,1,No,response-36-8,לא מסכימ/ה במקצת
+87,2,S72,AQ,1,No,response-36-8-quantised,2
+88,2,S72,AQ,1,No,response-36-9,מסכימ/ה בהחלט
+89,2,S72,AQ,1,No,response-36-9-quantised,4
+90,2,S72,AQ,1,No,response-36-10,מסכימ/ה במקצת
+91,2,S72,AQ,1,No,response-36-10-quantised,3
+92,2,S72,AQ,1,No,response-36-11,מסכימ/ה בהחלט
+93,2,S72,AQ,1,No,response-36-11-quantised,4
+94,2,S72,AQ,1,No,response-36-12,מסכימ/ה בהחלט
+95,2,S72,AQ,1,No,response-36-12-quantised,4
+96,2,S72,AQ,1,No,response-36-13,לא מסכימ/ה במקצת
+97,2,S72,AQ,1,No,response-36-13-quantised,2
+98,2,S72,AQ,1,No,response-36-14,לא מסכימ/ה במקצת
+99,2,S72,AQ,1,No,response-36-14-quantised,2
+100,2,S72,AQ,1,No,response-36-15,מסכימ/ה במקצת
+101,2,S72,AQ,1,No,response-36-15-quantised,3
+102,2,S72,AQ,1,No,END QUESTIONNAIRE,366314
+1,2,S71,AQ,1,No,BEGIN QUESTIONNAIRE,
+2,2,S71,AQ,1,No,response-1-1,מסכימ/ה בהחלט
+3,2,S71,AQ,1,No,response-1-1-quantised,4
+4,2,S71,AQ,1,No,response-1-2,מסכימ/ה במקצת
+5,2,S71,AQ,1,No,response-1-2-quantised,3
+6,2,S71,AQ,1,No,response-1-3,מסכימ/ה במקצת
+7,2,S71,AQ,1,No,response-1-3-quantised,3
+8,2,S71,AQ,1,No,response-1-4,לא מסכימ/ה במקצת
+9,2,S71,AQ,1,No,response-1-4-quantised,2
+10,2,S71,AQ,1,No,response-1-5,מסכימ/ה בהחלט
+11,2,S71,AQ,1,No,response-1-5-quantised,4
+12,2,S71,AQ,1,No,response-1-6,מסכימ/ה במקצת
+13,2,S71,AQ,1,No,response-1-6-quantised,3
+14,2,S71,AQ,1,No,response-1-7,לא מסכימ/ה בכלל
+15,2,S71,AQ,1,No,response-1-7-quantised,1
+16,2,S71,AQ,1,No,response-1-8,מסכימ/ה בהחלט
+17,2,S71,AQ,1,No,response-1-8-quantised,4
+18,2,S71,AQ,1,No,response-1-9,לא מסכימ/ה בכלל
+19,2,S71,AQ,1,No,response-1-9-quantised,1
+20,2,S71,AQ,1,No,response-1-10,מסכימ/ה בהחלט
+21,2,S71,AQ,1,No,response-1-10-quantised,4
+22,2,S71,AQ,1,No,response-1-11,מסכימ/ה בהחלט
+23,2,S71,AQ,1,No,response-1-11-quantised,4
+24,2,S71,AQ,1,No,response-1-12,מסכימ/ה במקצת
+25,2,S71,AQ,1,No,response-1-12-quantised,3
+26,2,S71,AQ,1,No,response-1-13,לא מסכימ/ה במקצת
+27,2,S71,AQ,1,No,response-1-13-quantised,2
+28,2,S71,AQ,1,No,response-1-14,מסכימ/ה במקצת
+29,2,S71,AQ,1,No,response-1-14-quantised,3
+30,2,S71,AQ,1,No,response-1-15,מסכימ/ה בהחלט
+31,2,S71,AQ,1,No,response-1-15-quantised,4
+32,2,S71,AQ,1,No,response-1-16,לא מסכימ/ה במקצת
+33,2,S71,AQ,1,No,response-1-16-quantised,2
+34,2,S71,AQ,1,No,response-17-1,מסכימ/ה בהחלט
+35,2,S71,AQ,1,No,response-17-1-quantised,4
+36,2,S71,AQ,1,No,response-17-2,לא מסכימ/ה במקצת
+37,2,S71,AQ,1,No,response-17-2-quantised,2
+38,2,S71,AQ,1,No,response-17-3,מסכימ/ה במקצת
+39,2,S71,AQ,1,No,response-17-3-quantised,3
+40,2,S71,AQ,1,No,response-17-4,לא מסכימ/ה בכלל
+41,2,S71,AQ,1,No,response-17-4-quantised,1
+42,2,S71,AQ,1,No,response-17-5,לא מסכימ/ה במקצת
+43,2,S71,AQ,1,No,response-17-5-quantised,2
+44,2,S71,AQ,1,No,response-17-6,לא מסכימ/ה בכלל
+45,2,S71,AQ,1,No,response-17-6-quantised,1
+46,2,S71,AQ,1,No,response-17-7,לא מסכימ/ה במקצת
+47,2,S71,AQ,1,No,response-17-7-quantised,2
+48,2,S71,AQ,1,No,response-17-8,מסכימ/ה במקצת
+49,2,S71,AQ,1,No,response-17-8-quantised,3
+50,2,S71,AQ,1,No,response-17-9,מסכימ/ה בהחלט
+51,2,S71,AQ,1,No,response-17-9-quantised,4
+52,2,S71,AQ,1,No,response-17-10,לא מסכימ/ה במקצת
+53,2,S71,AQ,1,No,response-17-10-quantised,2
+54,2,S71,AQ,1,No,response-17-11,מסכימ/ה במקצת
+55,2,S71,AQ,1,No,response-17-11-quantised,3
+56,2,S71,AQ,1,No,response-17-12,מסכימ/ה במקצת
+57,2,S71,AQ,1,No,response-17-12-quantised,3
+58,2,S71,AQ,1,No,response-17-13,לא מסכימ/ה בכלל
+59,2,S71,AQ,1,No,response-17-13-quantised,1
+60,2,S71,AQ,1,No,response-17-14,לא מסכימ/ה במקצת
+61,2,S71,AQ,1,No,response-17-14-quantised,2
+62,2,S71,AQ,1,No,response-17-15,מסכימ/ה במקצת
+63,2,S71,AQ,1,No,response-17-15-quantised,3
+64,2,S71,AQ,1,No,response-17-16,מסכימ/ה בהחלט
+65,2,S71,AQ,1,No,response-17-16-quantised,4
+66,2,S71,AQ,1,No,response-17-17,לא מסכימ/ה בכלל
+67,2,S71,AQ,1,No,response-17-17-quantised,1
+68,2,S71,AQ,1,No,response-17-18,מסכימ/ה בהחלט
+69,2,S71,AQ,1,No,response-17-18-quantised,4
+70,2,S71,AQ,1,No,response-17-19,לא מסכימ/ה במקצת
+71,2,S71,AQ,1,No,response-17-19-quantised,2
+72,2,S71,AQ,1,No,response-36-1,מסכימ/ה בהחלט
+73,2,S71,AQ,1,No,response-36-1-quantised,4
+74,2,S71,AQ,1,No,response-36-2,מסכימ/ה בהחלט
+75,2,S71,AQ,1,No,response-36-2-quantised,4
+76,2,S71,AQ,1,No,response-36-3,מסכימ/ה בהחלט
+77,2,S71,AQ,1,No,response-36-3-quantised,4
+78,2,S71,AQ,1,No,response-36-4,לא מסכימ/ה במקצת
+79,2,S71,AQ,1,No,response-36-4-quantised,2
+80,2,S71,AQ,1,No,response-36-5,מסכימ/ה במקצת
+81,2,S71,AQ,1,No,response-36-5-quantised,3
+82,2,S71,AQ,1,No,response-36-6,לא מסכימ/ה בכלל
+83,2,S71,AQ,1,No,response-36-6-quantised,1
+84,2,S71,AQ,1,No,response-36-7,לא מסכימ/ה במקצת
+85,2,S71,AQ,1,No,response-36-7-quantised,2
+86,2,S71,AQ,1,No,response-36-8,לא מסכימ/ה במקצת
+87,2,S71,AQ,1,No,response-36-8-quantised,2
+88,2,S71,AQ,1,No,response-36-9,מסכימ/ה בהחלט
+89,2,S71,AQ,1,No,response-36-9-quantised,4
+90,2,S71,AQ,1,No,response-36-10,לא מסכימ/ה בכלל
+91,2,S71,AQ,1,No,response-36-10-quantised,1
+92,2,S71,AQ,1,No,response-36-11,לא מסכימ/ה בכלל
+93,2,S71,AQ,1,No,response-36-11-quantised,1
+94,2,S71,AQ,1,No,response-36-12,מסכימ/ה בהחלט
+95,2,S71,AQ,1,No,response-36-12-quantised,4
+96,2,S71,AQ,1,No,response-36-13,מסכימ/ה במקצת
+97,2,S71,AQ,1,No,response-36-13-quantised,3
+98,2,S71,AQ,1,No,response-36-14,לא מסכימ/ה בכלל
+99,2,S71,AQ,1,No,response-36-14-quantised,1
+100,2,S71,AQ,1,No,response-36-15,מסכימ/ה במקצת
+101,2,S71,AQ,1,No,response-36-15-quantised,3
+102,2,S71,AQ,1,No,END QUESTIONNAIRE,353947
+1,2,S70,AQ,1,No,BEGIN QUESTIONNAIRE,
+2,2,S70,AQ,1,No,response-1-1,מסכימ/ה בהחלט
+3,2,S70,AQ,1,No,response-1-1-quantised,4
+4,2,S70,AQ,1,No,response-1-2,מסכימ/ה במקצת
+5,2,S70,AQ,1,No,response-1-2-quantised,3
+6,2,S70,AQ,1,No,response-1-3,מסכימ/ה בהחלט
+7,2,S70,AQ,1,No,response-1-3-quantised,4
+8,2,S70,AQ,1,No,response-1-4,מסכימ/ה במקצת
+9,2,S70,AQ,1,No,response-1-4-quantised,3
+10,2,S70,AQ,1,No,response-1-5,מסכימ/ה במקצת
+11,2,S70,AQ,1,No,response-1-5-quantised,3
+12,2,S70,AQ,1,No,response-1-6,מסכימ/ה במקצת
+13,2,S70,AQ,1,No,response-1-6-quantised,3
+14,2,S70,AQ,1,No,response-1-7,לא מסכימ/ה במקצת
+15,2,S70,AQ,1,No,response-1-7-quantised,2
+16,2,S70,AQ,1,No,response-1-8,מסכימ/ה בהחלט
+17,2,S70,AQ,1,No,response-1-8-quantised,4
+18,2,S70,AQ,1,No,response-1-9,לא מסכימ/ה במקצת
+19,2,S70,AQ,1,No,response-1-9-quantised,2
+20,2,S70,AQ,1,No,response-1-10,מסכימ/ה במקצת
+21,2,S70,AQ,1,No,response-1-10-quantised,3
+22,2,S70,AQ,1,No,response-1-11,מסכימ/ה בהחלט
+23,2,S70,AQ,1,No,response-1-11-quantised,4
+24,2,S70,AQ,1,No,response-1-12,מסכימ/ה במקצת
+25,2,S70,AQ,1,No,response-1-12-quantised,3
+26,2,S70,AQ,1,No,response-1-13,לא מסכימ/ה במקצת
+27,2,S70,AQ,1,No,response-1-13-quantised,2
+28,2,S70,AQ,1,No,response-1-14,מסכימ/ה במקצת
+29,2,S70,AQ,1,No,response-1-14-quantised,3
+30,2,S70,AQ,1,No,response-1-15,מסכימ/ה במקצת
+31,2,S70,AQ,1,No,response-1-15-quantised,3
+32,2,S70,AQ,1,No,response-1-16,לא מסכימ/ה במקצת
+33,2,S70,AQ,1,No,response-1-16-quantised,2
+34,2,S70,AQ,1,No,response-17-1,מסכימ/ה בהחלט
+35,2,S70,AQ,1,No,response-17-1-quantised,4
+36,2,S70,AQ,1,No,response-17-2,לא מסכימ/ה במקצת
+37,2,S70,AQ,1,No,response-17-2-quantised,2
+38,2,S70,AQ,1,No,response-17-3,מסכימ/ה במקצת
+39,2,S70,AQ,1,No,response-17-3-quantised,3
+40,2,S70,AQ,1,No,response-17-4,לא מסכימ/ה במקצת
+41,2,S70,AQ,1,No,response-17-4-quantised,2
+42,2,S70,AQ,1,No,response-17-5,לא מסכימ/ה במקצת
+43,2,S70,AQ,1,No,response-17-5-quantised,2
+44,2,S70,AQ,1,No,response-17-6,לא מסכימ/ה בכלל
+45,2,S70,AQ,1,No,response-17-6-quantised,1
+46,2,S70,AQ,1,No,response-17-7,מסכימ/ה במקצת
+47,2,S70,AQ,1,No,response-17-7-quantised,3
+48,2,S70,AQ,1,No,response-17-8,לא מסכימ/ה בכלל
+49,2,S70,AQ,1,No,response-17-8-quantised,1
+50,2,S70,AQ,1,No,response-17-9,לא מסכימ/ה בכלל
+51,2,S70,AQ,1,No,response-17-9-quantised,1
+52,2,S70,AQ,1,No,response-17-10,לא מסכימ/ה במקצת
+53,2,S70,AQ,1,No,response-17-10-quantised,2
+54,2,S70,AQ,1,No,response-17-11,לא מסכימ/ה במקצת
+55,2,S70,AQ,1,No,response-17-11-quantised,2
+56,2,S70,AQ,1,No,response-17-12,לא מסכימ/ה במקצת
+57,2,S70,AQ,1,No,response-17-12-quantised,2
+58,2,S70,AQ,1,No,response-17-13,לא מסכימ/ה במקצת
+59,2,S70,AQ,1,No,response-17-13-quantised,2
+60,2,S70,AQ,1,No,response-17-14,לא מסכימ/ה במקצת
+61,2,S70,AQ,1,No,response-17-14-quantised,2
+62,2,S70,AQ,1,No,response-17-15,מסכימ/ה במקצת
+63,2,S70,AQ,1,No,response-17-15-quantised,3
+64,2,S70,AQ,1,No,response-17-16,מסכימ/ה במקצת
+65,2,S70,AQ,1,No,response-17-16-quantised,3
+66,2,S70,AQ,1,No,response-17-17,לא מסכימ/ה במקצת
+67,2,S70,AQ,1,No,response-17-17-quantised,2
+68,2,S70,AQ,1,No,response-17-18,לא מסכימ/ה בכלל
+69,2,S70,AQ,1,No,response-17-18-quantised,1
+70,2,S70,AQ,1,No,response-17-19,לא מסכימ/ה במקצת
+71,2,S70,AQ,1,No,response-17-19-quantised,2
+72,2,S70,AQ,1,No,response-36-1,מסכימ/ה במקצת
+73,2,S70,AQ,1,No,response-36-1-quantised,3
+74,2,S70,AQ,1,No,response-36-2,מסכימ/ה בהחלט
+75,2,S70,AQ,1,No,response-36-2-quantised,4
+76,2,S70,AQ,1,No,response-36-3,מסכימ/ה בהחלט
+77,2,S70,AQ,1,No,response-36-3-quantised,4
+78,2,S70,AQ,1,No,response-36-4,לא מסכימ/ה במקצת
+79,2,S70,AQ,1,No,response-36-4-quantised,2
+80,2,S70,AQ,1,No,response-36-5,לא מסכימ/ה במקצת
+81,2,S70,AQ,1,No,response-36-5-quantised,2
+82,2,S70,AQ,1,No,response-36-6,מסכימ/ה במקצת
+83,2,S70,AQ,1,No,response-36-6-quantised,3
+84,2,S70,AQ,1,No,response-36-7,לא מסכימ/ה במקצת
+85,2,S70,AQ,1,No,response-36-7-quantised,2
+86,2,S70,AQ,1,No,response-36-8,מסכימ/ה בהחלט
+87,2,S70,AQ,1,No,response-36-8-quantised,4
+88,2,S70,AQ,1,No,response-36-9,מסכימ/ה בהחלט
+89,2,S70,AQ,1,No,response-36-9-quantised,4
+90,2,S70,AQ,1,No,response-36-10,מסכימ/ה במקצת
+91,2,S70,AQ,1,No,response-36-10-quantised,3
+92,2,S70,AQ,1,No,response-36-11,לא מסכימ/ה בכלל
+93,2,S70,AQ,1,No,response-36-11-quantised,1
+94,2,S70,AQ,1,No,response-36-12,מסכימ/ה בהחלט
+95,2,S70,AQ,1,No,response-36-12-quantised,4
+96,2,S70,AQ,1,No,response-36-13,מסכימ/ה במקצת
+97,2,S70,AQ,1,No,response-36-13-quantised,3
+98,2,S70,AQ,1,No,response-36-14,לא מסכימ/ה במקצת
+99,2,S70,AQ,1,No,response-36-14-quantised,2
+100,2,S70,AQ,1,No,response-36-15,לא מסכימ/ה במקצת
+101,2,S70,AQ,1,No,response-36-15-quantised,2
+102,2,S70,AQ,1,No,END QUESTIONNAIRE,226070
+1,2,S69,AQ,1,No,BEGIN QUESTIONNAIRE,
+2,2,S69,AQ,1,No,response-1-1,לא מסכימ/ה בכלל
+3,2,S69,AQ,1,No,response-1-1-quantised,1
+4,2,S69,AQ,1,No,response-1-2,לא מסכימ/ה בכלל
+5,2,S69,AQ,1,No,response-1-2-quantised,1
+6,2,S69,AQ,1,No,response-1-3,לא מסכימ/ה בכלל
+7,2,S69,AQ,1,No,response-1-3-quantised,1
+8,2,S69,AQ,1,No,response-1-4,לא מסכימ/ה בכלל
+9,2,S69,AQ,1,No,response-1-4-quantised,1
+10,2,S69,AQ,1,No,response-1-5,לא מסכימ/ה בכלל
+11,2,S69,AQ,1,No,response-1-5-quantised,1
+12,2,S69,AQ,1,No,response-1-6,לא מסכימ/ה בכלל
+13,2,S69,AQ,1,No,response-1-6-quantised,1
+14,2,S69,AQ,1,No,response-1-7,לא מסכימ/ה בכלל
+15,2,S69,AQ,1,No,response-1-7-quantised,1
+16,2,S69,AQ,1,No,response-1-8,לא מסכימ/ה בכלל
+17,2,S69,AQ,1,No,response-1-8-quantised,1
+18,2,S69,AQ,1,No,response-1-9,לא מסכימ/ה בכלל
+19,2,S69,AQ,1,No,response-1-9-quantised,1
+20,2,S69,AQ,1,No,response-1-10,לא מסכימ/ה בכלל
+21,2,S69,AQ,1,No,response-1-10-quantised,1
+22,2,S69,AQ,1,No,response-1-11,לא מסכימ/ה בכלל
+23,2,S69,AQ,1,No,response-1-11-quantised,1
+24,2,S69,AQ,1,No,response-1-12,לא מסכימ/ה בכלל
+25,2,S69,AQ,1,No,response-1-12-quantised,1
+26,2,S69,AQ,1,No,response-1-13,לא מסכימ/ה בכלל
+27,2,S69,AQ,1,No,response-1-13-quantised,1
+28,2,S69,AQ,1,No,response-1-14,לא מסכימ/ה בכלל
+29,2,S69,AQ,1,No,response-1-14-quantised,1
+30,2,S69,AQ,1,No,response-1-15,לא מסכימ/ה בכלל
+31,2,S69,AQ,1,No,response-1-15-quantised,1
+32,2,S69,AQ,1,No,response-1-16,לא מסכימ/ה בכלל
+33,2,S69,AQ,1,No,response-1-16-quantised,1
+34,2,S69,AQ,1,No,response-17-1,לא מסכימ/ה בכלל
+35,2,S69,AQ,1,No,response-17-1-quantised,1
+36,2,S69,AQ,1,No,response-17-2,לא מסכימ/ה בכלל
+37,2,S69,AQ,1,No,response-17-2-quantised,1
+38,2,S69,AQ,1,No,response-17-3,לא מסכימ/ה בכלל
+39,2,S69,AQ,1,No,response-17-3-quantised,1
+40,2,S69,AQ,1,No,response-17-4,לא מסכימ/ה בכלל
+41,2,S69,AQ,1,No,response-17-4-quantised,1
+42,2,S69,AQ,1,No,response-17-5,לא מסכימ/ה בכלל
+43,2,S69,AQ,1,No,response-17-5-quantised,1
+44,2,S69,AQ,1,No,response-17-6,לא מסכימ/ה בכלל
+45,2,S69,AQ,1,No,response-17-6-quantised,1
+46,2,S69,AQ,1,No,response-17-7,לא מסכימ/ה בכלל
+47,2,S69,AQ,1,No,response-17-7-quantised,1
+48,2,S69,AQ,1,No,response-17-8,לא מסכימ/ה בכלל
+49,2,S69,AQ,1,No,response-17-8-quantised,1
+50,2,S69,AQ,1,No,response-17-9,לא מסכימ/ה בכלל
+51,2,S69,AQ,1,No,response-17-9-quantised,1
+52,2,S69,AQ,1,No,response-17-10,לא מסכימ/ה בכלל
+53,2,S69,AQ,1,No,response-17-10-quantised,1
+54,2,S69,AQ,1,No,response-17-11,לא מסכימ/ה בכלל
+55,2,S69,AQ,1,No,response-17-11-quantised,1
+56,2,S69,AQ,1,No,response-17-12,לא מסכימ/ה בכלל
+57,2,S69,AQ,1,No,response-17-12-quantised,1
+58,2,S69,AQ,1,No,response-17-13,לא מסכימ/ה בכלל
+59,2,S69,AQ,1,No,response-17-13-quantised,1
+60,2,S69,AQ,1,No,response-17-14,לא מסכימ/ה בכלל
+61,2,S69,AQ,1,No,response-17-14-quantised,1
+62,2,S69,AQ,1,No,response-17-15,לא מסכימ/ה בכלל
+63,2,S69,AQ,1,No,response-17-15-quantised,1
+64,2,S69,AQ,1,No,response-17-16,לא מסכימ/ה בכלל
+65,2,S69,AQ,1,No,response-17-16-quantised,1
+66,2,S69,AQ,1,No,response-17-17,לא מסכימ/ה בכלל
+67,2,S69,AQ,1,No,response-17-17-quantised,1
+68,2,S69,AQ,1,No,response-17-18,לא מסכימ/ה בכלל
+69,2,S69,AQ,1,No,response-17-18-quantised,1
+70,2,S69,AQ,1,No,response-17-19,לא מסכימ/ה בכלל
+71,2,S69,AQ,1,No,response-17-19-quantised,1
+72,2,S69,AQ,1,No,response-36-1,לא מסכימ/ה בכלל
+73,2,S69,AQ,1,No,response-36-1-quantised,1
+74,2,S69,AQ,1,No,response-36-2,לא מסכימ/ה בכלל
+75,2,S69,AQ,1,No,response-36-2-quantised,1
+76,2,S69,AQ,1,No,response-36-3,לא מסכימ/ה בכלל
+77,2,S69,AQ,1,No,response-36-3-quantised,1
+78,2,S69,AQ,1,No,response-36-4,לא מסכימ/ה בכלל
+79,2,S69,AQ,1,No,response-36-4-quantised,1
+80,2,S69,AQ,1,No,response-36-5,לא מסכימ/ה בכלל
+81,2,S69,AQ,1,No,response-36-5-quantised,1
+82,2,S69,AQ,1,No,response-36-6,לא מסכימ/ה בכלל
+83,2,S69,AQ,1,No,response-36-6-quantised,1
+84,2,S69,AQ,1,No,response-36-7,לא מסכימ/ה בכלל
+85,2,S69,AQ,1,No,response-36-7-quantised,1
+86,2,S69,AQ,1,No,response-36-8,לא מסכימ/ה בכלל
+87,2,S69,AQ,1,No,response-36-8-quantised,1
+88,2,S69,AQ,1,No,response-36-9,לא מסכימ/ה בכלל
+89,2,S69,AQ,1,No,response-36-9-quantised,1
+90,2,S69,AQ,1,No,response-36-10,לא מסכימ/ה בכלל
+91,2,S69,AQ,1,No,response-36-10-quantised,1
+92,2,S69,AQ,1,No,response-36-11,לא מסכימ/ה בכלל
+93,2,S69,AQ,1,No,response-36-11-quantised,1
+94,2,S69,AQ,1,No,response-36-12,לא מסכימ/ה בכלל
+95,2,S69,AQ,1,No,response-36-12-quantised,1
+96,2,S69,AQ,1,No,response-36-13,לא מסכימ/ה בכלל
+97,2,S69,AQ,1,No,response-36-13-quantised,1
+98,2,S69,AQ,1,No,response-36-14,לא מסכימ/ה בכלל
+99,2,S69,AQ,1,No,response-36-14-quantised,1
+100,2,S69,AQ,1,No,response-36-15,לא מסכימ/ה בכלל
+101,2,S69,AQ,1,No,response-36-15-quantised,1
+102,2,S69,AQ,1,No,END QUESTIONNAIRE,226288
+END OF FILE,,,,,,,
