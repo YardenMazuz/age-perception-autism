@@ -1,6 +1,6 @@
 # =============================================================================
 # Age perception in ASD: data cleaning
-# From the de-identified raw files (raw_data/) to the two analysis files (data/):
+# From the de-identified raw files () to the two analysis files (data/):
 #   data/dat_all.csv                  trial-level data
 #   data/Participants_data_clean.csv  participant-level data
 # This is the cleaning code of the original analysis file, unchanged except for
@@ -25,24 +25,24 @@ translate_responses <- function(df) {
 # Note: GROUP marks the task version a participant completed (ASD version =
 # age task only; TD version = age task + CFMT + AQ), not the participant's group.
 # Participants' group comes from the participant table (group, below).
-comb_raw_data <- read.csv("raw_data/age_task_lab_files.csv", fileEncoding = "UTF-8") |>
+comb_raw_data <- read.csv("age_task_lab_files.csv", fileEncoding = "UTF-8") |>
   translate_responses()
 
-ASD_gorilla <- read.csv("raw_data/age_task_ASD_version.csv", fileEncoding = "UTF-8") |>
+ASD_gorilla <- read.csv("age_task_ASD_version.csv", fileEncoding = "UTF-8") |>
   translate_responses() |>
   mutate(GROUP = "ASD", file_name = "Gorilla")
 
-TD_gorilla <- read.csv("raw_data/age_task_TD_version.csv", fileEncoding = "UTF-8") |>
+TD_gorilla <- read.csv("age_task_TD_version.csv", fileEncoding = "UTF-8") |>
   translate_responses() |>
   mutate(GROUP = "TD", file_name = "Gorilla")
 
-Age_no_cfmt <- read.csv("raw_data/age_task_TD_version_noCFMT.csv", fileEncoding = "UTF-8") |>
+Age_no_cfmt <- read.csv("age_task_TD_version_noCFMT.csv", fileEncoding = "UTF-8") |>
   translate_responses() |>
   group_by(Participant.Private.ID) |>
   mutate(GROUP = "TD", file_name = "Gorilla no cfmt")
 
 # --- Demographic data ---
-Demographic_comb <- read.csv("raw_data/demographics_lab_files.csv", fileEncoding = "UTF-8") |>
+Demographic_comb <- read.csv("demographics_lab_files.csv", fileEncoding = "UTF-8") |>
   mutate(across(c(Object.Name, Response), as.character)) |>
   filter(Response.Type == "response") |>
   filter(!(Object.Name == "Dropdown" & str_detect(Response, "^\\d+$"))) |>
@@ -58,15 +58,15 @@ Demographic_comb <- read.csv("raw_data/demographics_lab_files.csv", fileEncoding
   select(-Response.Type)
 
 # --- CFMT (Cambridge Face Memory Test) ---
-CFMT_data <- read.csv("raw_data/CFMT_trials.csv")
+CFMT_data <- read.csv("CFMT_trials.csv")
 
 # --- AQ (Autism Quotient) ---
-AQ_data_1 <- read.csv("raw_data/AQ_items.csv", fileEncoding = "UTF-8") |>
+AQ_data_1 <- read.csv("AQ_items.csv", fileEncoding = "UTF-8") |>
   select(Participant.Private.ID, Question.Key, Response) |>
   filter(Question.Key != "END QUESTIONNAIRE") |>
   filter(str_detect(Question.Key, "quantised"))
 
-AQ_no_cfmt <- read.csv("raw_data/AQ_items_noCFMT.csv", fileEncoding = "UTF-8") |>
+AQ_no_cfmt <- read.csv("AQ_items_noCFMT.csv", fileEncoding = "UTF-8") |>
   select(Participant.Private.ID, Question.Key, Response) |>
   filter(Question.Key != "END QUESTIONNAIRE") |>
   filter(str_detect(Question.Key, "quantised"))
@@ -74,7 +74,7 @@ AQ_no_cfmt <- read.csv("raw_data/AQ_items_noCFMT.csv", fileEncoding = "UTF-8") |
 AQ_data <- rbind(AQ_data_1, AQ_no_cfmt)
 
 # --- Lab records (manual group assignments, AQ / CFMT scores collected in the lab) ---
-Gsheets <- read.csv("raw_data/lab_records.csv") |>
+Gsheets <- read.csv("lab_records.csv") |>
   mutate(subid = as.character(subid))
 
 
@@ -316,6 +316,6 @@ Participants_data_clean <- Participants_data_CFMT_AQ |>
          !is.na(group))
 
 # ── Save the analysis files ───────────────────────────────────────────────────
-dir.create("data", showWarnings = FALSE)
-write.csv(dat_all,                 "data/dat_all.csv",                 row.names = FALSE)
-write.csv(Participants_data_clean, "data/Participants_data_clean.csv", row.names = FALSE)
+# (files are saved in this folder)
+write.csv(dat_all,                 "dat_all.csv",                 row.names = FALSE)
+write.csv(Participants_data_clean, "Participants_data_clean.csv", row.names = FALSE)

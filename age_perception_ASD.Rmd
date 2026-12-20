@@ -13,10 +13,10 @@ output:
 <!--
 Public version of the analysis file (age_perception_ASD_FINAL_2026-11-25.Rmd).
 The analyses are unchanged. The cleaning steps are in 00_cleaning.R, which
-builds the two files this analysis starts from out of the de-identified raw
-files in raw_data/:
-  data/dat_all.csv                  = the object dat_all (trial level)
-  data/Participants_data_clean.csv  = the object Participants_data_clean
+builds the two files this analysis starts from out of the de-identified
+raw files in this folder:
+  dat_all.csv                  = the object dat_all (trial level)
+  Participants_data_clean.csv  = the object Participants_data_clean
 Participant IDs were replaced with codes (S01-S77; lab numbers 1001-1086).
 Note: GROUP (trial level) marks the task version a participant completed;
 group (participant table) is the participant's diagnostic group.
@@ -60,8 +60,8 @@ library(ggsignif)
 
 ```{r load-data}
 # Anonymized, cleaned data (see README)
-dat_all                 <- read.csv("data/dat_all.csv")
-Participants_data_clean <- read.csv("data/Participants_data_clean.csv")
+dat_all                 <- read.csv("dat_all.csv")
+Participants_data_clean <- read.csv("Participants_data_clean.csv")
 ```
 
 ---
